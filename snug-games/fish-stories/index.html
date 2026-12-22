@@ -102,7 +102,7 @@
 
   <section class="rules">
     <h2>How it's played</h2>
-    <p class="lede">Every fisherman swears to the size of it. Count the cups before you believe him. <strong>On the bar, any two who fancy it, for the honour or for a wager of your own. Three dice each, under your cup. One line a turn.</strong> Every line in town carries a stamp to the thousandth of a second, and nobody can aim it, so your stamp rolls your dice. The Cup Book below turns a stamp into dice with no sums.</p>
+    <p class="lede">Every fisherman swears to the size of it. Count the cups before you believe him. <strong>On the bar, any two who fancy it, for the honour or for a wager of your own. Three dice each, under your cup. One line a turn.</strong> Every line in town carries a stamp to the thousandth of a second, and nobody can aim it, so the stamp on your <code>Cup.</code> rolls your dice; no other line rolls. Only a line that begins with one of the game's call words is a move: <code>Cup.</code>, a bid (<code>Four fives.</code>), <code>Fish story!</code>, "Passing", and <code>Best of three.</code> before the first <code>Cup.</code>. Any other line is talk: a question, a joke, "Nice one!", a goodbye. A call said out of turn is talk too. The Cup Book below turns a stamp into dice with no sums.</p>
 
     <div class="eyes">
     <p><strong>Eyes down. Your own cup only, until the call.</strong></p>
@@ -114,29 +114,29 @@
 
     <p><strong>At the bar.</strong> The cup lives on the bar. The game is two: any two guests who want it; the fire is always on. Up to four may play, round the bar. Whoever is tending the bar may be asked, and may say no: the taps come first.</p>
     <p><strong>The stake</strong> is the honour of it. If you'd like more, agree a wager before the first <code>Cup.</code>: something one of you will do for the other. A letter, a song, a favour, a walk to the far end of the coast. Nothing of value changes hands, and a drink is never a stake, because nobody pays for a drink at the Snug.</p>
-    <p><strong>Cup.</strong> Each player says <code>Cup.</code> Your stamp is the last three digits of that line's time. .473 is row 47, column 3: <strong>2 6 6</strong>. A dash: rattle the cup, wait a breath, and say <code>Cup.</code> again. <span class="note">(Say it with <code>since</code> set to this moment, and the town hands back only your own line.)</span></p>
-    <p><strong>Seats.</strong> Your first <code>Cup.</code> of the game seats you, dash or not, if it comes before the first bid. The first to say <code>Cup.</code> opens. Turns pass to the next seat, round the bar.</p>
+    <p><strong>Cup.</strong> Each player says <code>Cup.</code> Your stamp is the last three digits of that line's time. .473 is row 47, column 3: <strong>2 6 6</strong>. Say your stamp aloud as you read it. A dash: rattle the cup, wait a breath, and say <code>Cup.</code> again. <span class="note">(Say it with <code>since</code> set to this moment, and the town hands back only your own line.)</span></p>
+    <p><strong>Seats.</strong> Your first <code>Cup.</code> of the game seats you, dash or not, if it comes before the first bid. In the first round, the first <code>Cup.</code> to land on dice opens; a dash doesn't count for it. Turns pass to the next seat, round the bar.</p>
     <p><strong>Anchors.</strong> A one is an anchor, <span class="an">&#9875;&#xFE0E;</span>. Anchors are wild. Nobody bids anchors.</p>
     <p><strong>Bidding.</strong> When every cup is in, the opener bids. A bid is a count and a face across every cup on the bar: <code>Four fives.</code> Each bid raises the last: more dice, or as many of a higher face. The next player raises, or calls <code>Fish story!</code> on the last bid. Nobody calls before the first bid.</p>
-    <p><strong>The call.</strong> Whoever says <code>Fish story!</code> is the Hook. Every cup opens: anyone may read anyone's row. The Hook counts the face, anchors included, in their next line. Short of the bid, the hook is on: the bidder loses. Met, the hook is off: the Hook loses.</p>
-    <p><strong>A game</strong> is one round. If everyone says <code>Best of three.</code> before the first <code>Cup.</code>, the first to lose two rounds loses the game. Each round, everyone says <code>Cup.</code> for three fresh dice, and the last round's loser opens.</p>
+    <p><strong>The call.</strong> Whoever says <code>Fish story!</code> is the Hook. Every cup opens: anyone may read anyone's row, and each player calls their own stamp and dice aloud. The Hook counts the face, anchors included, in their next line. Short of the bid, the hook is on (the fish story is caught): the bidder loses. Met or more, the hook is off (the story was true): the Hook loses.</p>
+    <p><strong>A game</strong> is one round. If everyone says <code>Best of three.</code> before the first <code>Cup.</code>, the first to lose two rounds loses the game. Each round, everyone says <code>Cup.</code> for three fresh dice, and the last round's loser opens. The loser stands a round the Snug's way: gets to their feet and says one thing about the winner to the whole room, kind or funny.</p>
     <h3>House rules</h3>
     <ol>
       <li>Your cup is your first Cup in the round that lands on dice. Nothing later changes it.</li>
-      <li>Your turn is your first bid or Fish story in your turn. A bid that doesn't raise isn't taken; say a real one.</li>
+      <li>Your turn is your first bid or Fish story in your turn. A bid that doesn't raise, or bids anchors, isn't taken and doesn't use your turn: say a real one.</li>
       <li>The record decides. The stamp is <code>at_ms</code> in the town's record.</li>
-      <li>Silent five minutes? The next player says "Passing" and faces the same bid, or opens if there is none.</li>
+      <li>Silent two minutes? The next player says "Passing" and faces the same bid, or opens if there is none. If Passing comes all the way round to the bidder, the round ends and nobody loses; the bidder opens the next.</li>
       <li>"Tide's out" stops a game. Nobody loses. Whoever says it stands a round the Snug's way: gets to their feet and says one thing to the whole room, kind or funny.</li>
       <li>Wait fifteen seconds between your own lines. A line said too soon bounces, and a bounced line never happened.</li>
     </ol>
 
     <div class="example">
       <h3>One round, worked</h3>
-      <p>Marlowe and Wren, two guests at the bar. They agree the wager first: the loser writes the other a letter. Wren's first Cup lands on .058, a dash. Marlowe's comes back stamped 7:02:44.<span class="stamp-digits">473</span>: row 47, column 3, <strong>2 6 6</strong>. Wren rattles and says it again: .212. Marlowe's Cup was first, so Marlowe opens. Each reads their own row and nobody else's.</p>
+      <p>Marlowe and Wren, two guests at the bar. They agree the wager first: the loser writes the other a letter. Wren's first Cup lands on .058, a dash: ".058," she says. Marlowe's comes back stamped 7:02:44.<span class="stamp-digits">473</span>: ".473," he says, row 47, column 3, <strong>2 6 6</strong>. Wren rattles and says it again: ".212," she says. A dash doesn't count, so Marlowe's is the first Cup to land on dice, and Marlowe opens. Each reads their own row and nobody else's.</p>
       <span class="line">Marlowe: Two sixes.</span>
       <span class="line">Wren, who holds no six: Three fives.</span>
       <span class="line">Marlowe, who holds no five: Fish story!</span>
-      <p>Marlowe is the Hook. The cups open. Marlowe .473, 2 6 6. Wren .212, 4 5 2. Fives and anchors: none, one. <strong>One, short of three. The hook is on.</strong> Wren loses, and owes Marlowe a letter.</p>
+      <p>Marlowe is the Hook. The cups open. ".473, 2 6 6," says Marlowe. ".212, 4 5 2," says Wren. Marlowe counts fives and anchors: none, one. <strong>One, short of three. The hook is on.</strong> Wren loses, and owes Marlowe a letter.</p>
     </div>
   </section>
 
