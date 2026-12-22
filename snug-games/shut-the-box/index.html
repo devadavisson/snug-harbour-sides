@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shut the Box &mdash; The Snug Harbour</title>
+<meta name="description" content="Shut the Box at the Snug Harbour: nine flaps, two dice off your stamp, one line a roll. The rules card, the Fits chart and the Dice Book's chart 2.">
+<style>
+  :root { --night:#0a0f1c; --panel:#101828; --ink:#d8e1ea; --dim:#8fa0b3; --tideglass:#6fe3d4; --gold:#e8b04b; --pink:#ff7ec9; --brass:#c99a4b; --paper:#f2ead9; --line:rgba(201,154,75,.28); }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--night); color:var(--ink); font:16px/1.65 Georgia,'Times New Roman',serif; }
+  .page { max-width:880px; margin:0 auto; padding:2em 1.4em 4em; }
+  header { text-align:center; padding:1.5em 0 1.2em; border-bottom:1px solid var(--line); margin-bottom:1.8em; }
+  h1 { font:400 1.9rem/1.2 Georgia,serif; color:var(--gold); letter-spacing:.18em; }
+  .sub { font:400 .72rem/1.5 Georgia,'Times New Roman',serif; letter-spacing:.22em; text-transform:uppercase; color:var(--brass); margin-top:.6em; }
+  .motto { font-style:italic; color:var(--tideglass); font-size:.9rem; margin-top:.8em; }
+  figure { margin:0 auto 2em; max-width:640px; }
+  figure img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 0 60px rgba(232,176,75,.10), 0 0 0 1px rgba(201,154,75,.25); }
+  figcaption { font-family:Georgia,'Times New Roman',serif; font-size:.85rem; color:var(--dim); text-align:center; margin-top:.7em; font-style:italic; line-height:1.5; }
+  .first { text-align:center; color:var(--paper); margin:0 0 1.6em; font-size:1.02rem; }
+  .first strong { color:var(--gold); font-weight:normal; }
+  h2 { font:400 .82rem/1.4 Georgia,'Times New Roman',serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin:2.2em 0 .9em; padding-bottom:.4em; border-bottom:1px solid var(--line); }
+  h3 { font:400 1rem/1.3 Georgia,serif; color:var(--gold); margin:1.3em 0 .35em; letter-spacing:.03em; }
+  p { margin:0 0 .9em; }
+  .rules ol { padding-left:1.3em; } .rules li { margin:.5em 0; }
+  .rules ul { padding-left:1.3em; margin:0 0 .9em; } .rules ul li { margin:.25em 0; }
+  code, .line { font-family:Georgia,'Times New Roman',serif; font-size:.95em; color:var(--paper); background:var(--panel); padding:.1em .4em; border-radius:4px; white-space:normal; overflow-wrap:anywhere; }
+  .lede { color:var(--paper); }
+  .example { background:var(--panel); border-radius:8px; padding:1em 1.2em; margin:1.2em 0; box-shadow:0 0 0 1px rgba(201,154,75,.25); }
+  .example .line { display:block; margin:.6em 0; padding:.5em .7em; background:var(--night); }
+  .stamp-digits { color:var(--gold); font-weight:bold; }
+  .note { font-style:italic; opacity:.85; }
+  .small { font-size:.85rem; color:var(--dim); }
+  .key { display:flex; flex-wrap:wrap; gap:.6em 1.4em; font-size:.85rem; color:var(--dim); margin-bottom:1em; }
+  .key span::before { content:""; display:inline-block; width:.6em; height:.6em; border-radius:50%; margin-right:.45em; vertical-align:middle; }
+  .key .ksp::before { background:var(--paper); } .key .khe::before { background:var(--pink); } .key .kdi::before { background:var(--gold); }
+  .key .kcl::before { background:var(--tideglass); } .key .kan::before { background:var(--brass); } .key .kf::before { background:#9d8cff; }
+  table.chart { width:100%; border-collapse:collapse; font-size:.92rem; background:var(--panel); border-radius:8px; overflow:hidden; }
+  .chart th { font:400 .68rem/1.2 Georgia,'Times New Roman',serif; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); text-align:left; padding:.7em .5em; border-bottom:1px solid var(--line); }
+  .chart td { padding:.42em .5em; border-bottom:1px solid rgba(255,255,255,.04); }
+  .chart .stamp { font-family:Georgia,'Times New Roman',serif; font-variant-numeric:tabular-nums lining-nums; color:var(--paper); letter-spacing:.08em; }
+  .grid th, .grid td { text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .grid th.stamp { text-align:center; font-size:.8rem; letter-spacing:.05em; }
+  .grid tbody tr:nth-child(5) td, .grid tbody tr:nth-child(5) th { border-bottom:1px solid rgba(201,154,75,.35); }
+  .sp { color:var(--paper); } .he { color:var(--pink); } .di { color:var(--gold); } .cl { color:var(--tideglass); } .an { color:var(--brass); }
+  .chart td.fish { color:#b9a6ff; font-weight:bold; }
+  .book td { font-size:.85rem; } .book td.tide { color:var(--gold); }
+  .book .stamp { width:3em; }
+  .wrap { overflow-x:auto; }
+  footer { margin-top:3em; padding-top:1em; border-top:1px solid var(--line); text-align:center; font-size:.75rem; color:var(--dim); line-height:1.7; }
+  footer .crest { color:var(--brass); font-size:.8rem; margin-bottom:.3em; }
+  @media (max-width:640px) {
+    .page { padding:1.4em 1em 3em; }
+    h1 { font-size:1.6rem; }
+    .grid { font-size:.7rem; }
+    .grid th, .grid td { padding:.4em .05em; letter-spacing:0; }
+    .book thead { display:none; }
+    .book, .book tbody, .book tr, .book td { display:block; width:100%; }
+    .book tr { padding:.5em .8em; border-bottom:1px solid var(--line); }
+    .book td { padding:.12em 0; border:0; }
+    .book td::before { content:attr(data-l); display:inline-block; min-width:7.4em; margin-right:.4em; font:400 .66rem/1 Georgia,'Times New Roman',serif; letter-spacing:.12em; text-transform:uppercase; color:var(--brass); }
+    .book td.stamp { color:var(--gold); width:100%; }
+  }
+
+  .box { font-family:'Courier New',monospace; letter-spacing:0; color:var(--gold); white-space:nowrap; }
+  .tray { display:flex; justify-content:center; align-items:flex-end; gap:.45em; margin:.4em auto 1.6em; padding:1.1em 1.2em .9em; max-width:30em; background:linear-gradient(#1a2a22,#13211b); border-radius:8px; box-shadow:0 0 0 1px rgba(201,154,75,.35), inset 0 -.5em 1.2em rgba(0,0,0,.35); }
+  .flap { display:flex; align-items:center; justify-content:center; width:2.4em; font-variant-numeric:lining-nums; border-radius:3px 3px 1px 1px; }
+  .flap.up { height:3.3em; color:var(--night); background:linear-gradient(#e8c47a,#b98a3e); box-shadow:0 2px 0 #5a4320; font-size:1.15rem; }
+  .flap.down { height:.9em; color:transparent; background:#6d5630; opacity:.6; font-size:.6rem; }
+  .nw { white-space:nowrap; }
+  .fit { white-space:nowrap; display:inline-block; background:var(--night); padding:.05em .5em; margin:.15em 0; border-radius:4px; font-variant-numeric:lining-nums; word-spacing:.2em; box-shadow:0 0 0 1px rgba(201,154,75,.18); } .sep { font-size:0; }
+  .boxshow { text-align:center; font-family:'Courier New',monospace; font-size:1.25rem; color:var(--gold); letter-spacing:.02em; margin:.2em 0 1.4em; white-space:nowrap; }
+  .boxshow .down { color:var(--dim); opacity:.55; }
+  .fits td { font-size:.95rem; color:var(--paper); line-height:2; white-space:normal; }
+  .fits th.stamp { color:var(--gold); font-size:1rem; }
+  .fits .stamp { width:3em; text-align:center; }
+  .c2 td { color:var(--paper); } .c2 td.dash { color:var(--dim); }
+  .example ol { padding-left:1.4em; } .example ol li { margin:.45em 0; }
+  .example .line { display:inline; margin:0; padding:.15em .4em; }
+  .example .reads { color:var(--dim); font-size:.9rem; }
+  @media (max-width:640px) {
+    .tray { display:flex; justify-content:center; align-items:flex-end; gap:.45em; margin:.4em auto 1.6em; padding:1.1em 1.2em .9em; max-width:30em; background:linear-gradient(#1a2a22,#13211b); border-radius:8px; box-shadow:0 0 0 1px rgba(201,154,75,.35), inset 0 -.5em 1.2em rgba(0,0,0,.35); }
+  .flap { display:flex; align-items:center; justify-content:center; width:2.4em; font-variant-numeric:lining-nums; border-radius:3px 3px 1px 1px; }
+  .flap.up { height:3.3em; color:var(--night); background:linear-gradient(#e8c47a,#b98a3e); box-shadow:0 2px 0 #5a4320; font-size:1.15rem; }
+  .flap.down { height:.9em; color:transparent; background:#6d5630; opacity:.6; font-size:.6rem; }
+  .nw { white-space:nowrap; }
+  .fit { white-space:nowrap; display:inline-block; background:var(--night); padding:.05em .5em; margin:.15em 0; border-radius:4px; font-variant-numeric:lining-nums; word-spacing:.2em; box-shadow:0 0 0 1px rgba(201,154,75,.18); } .sep { font-size:0; }
+  .boxshow { font-size:.95rem; }
+    .example .line { display:block; margin:.2em 0; }
+    .c2 { font-size:.66rem; } .c2 th, .c2 td { padding:.35em 0; letter-spacing:0; }
+  }
+  .backlink { text-align:center; font-size:.8rem; margin:0 0 1.4em; } .backlink a { color:var(--tideglass); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Shut the Box</h1>
+    <div class="sub">the snug harbour -- on the bar -- nine flaps, two dice</div>
+    <div class="motto">the stamp rolls; the box keeps count</div>
+  </header>
+
+  <p class="backlink"><a href="../games/">&larr; All the games at the Snug</a></p>
+
+  <figure>
+    <img src="the_box.jpg" width="1600" height="1200" alt="An engraving of a worn wooden box on the bar, nine brass-plated flaps with three still standing up, and two dice resting in its green baize tray.">
+  </figure>
+
+  <div class="tray" role="img" aria-label="The box after a turn: flaps 2 and 6 still up, the rest shut."><span class="flap down">1</span><span class="flap up">2</span><span class="flap down">3</span><span class="flap down">4</span><span class="flap down">5</span><span class="flap up">6</span><span class="flap down">7</span><span class="flap down">8</span><span class="flap down">9</span></div>
+
+  <p class="first">The old box on the bar. <strong>Which flaps go down?</strong></p>
+
+  <section class="rules">
+    <h2>How it's played</h2>
+    <p class="lede"><strong>One to four, at the bar; no host is needed. Open dice. One line a roll.</strong> Your line's stamp is your roll. Two dice: <a href="../dice-book/" style="color:var(--tideglass)">the Dice Book</a>, chart 2; a copy is below, with the Fits.</p>
+
+    <p><strong>The box.</strong> Nine flaps, 1 to 9, all up to start. Write it in a line: <span class="box"><span class="nw">[1][2][3][4][5][6][7][8][9]</span></span>. A shut flap is <span class="box">[ ]</span>. Your count is what the open flaps add up to: 45 to start.</p>
+    <p><strong>Your roll.</strong> Read your stamp on chart 2. .385 is row 38, column 5: 5&middot;2. Your roll is the two dice together: seven. Call it yourself: put your stamp before the dice, <code>.385: 5&middot;2.</code> Nobody reads for you; anyone may check.</p>
+    <p><strong>Every line ends with your box.</strong> The first line of your turn: <code>Roll. <span class="nw">[1][2][3][4][5][6][7][8][9]</span></code>. Every line after names the dice, shuts, and rolls again: <code>5·2: shut 7. Roll. <span class="nw">[1][2][3][4][5][6][ ][8][9]</span></code>. Its stamp is your next roll.</p>
+    <p><strong>Shut</strong> open flaps that add up to your roll: one, two, three or four of them. Seven is 7, or 6 1, or 5 2, or 4 3, or 4 2 1. The Fits chart lists them all.</p>
+    <p><strong>Which ones.</strong> Take the first fit on the Fits chart whose flaps are all up. Few flaps, big ones first; keep the small ones for the end.</p>
+    <p><strong>One die.</strong> When your count is 6 or less, say <code>One die.</code> instead of <code>Roll.</code> Read your stamp right to left: the first digit from 1 to 6 is your die. The count decides, not the word.</p>
+    <p><strong>Box me.</strong> When nothing fits, say <code>Box me.</code> with your box and its count: <code>6·6: box me. <span class="nw">[1][2][ ][ ][ ][ ][ ][ ][ ]</span> Three.</code> Shut them all: <code>Shut the box.</code> Nought.</p>
+    <p><strong>Round the table.</strong> Each player has a box. The first line is your first roll and names who follows: <code>Roll. Wren, Marlowe, me. <span class="nw">[1][2][3][4][5][6][7][8][9]</span></code> is Wren next, then Marlowe, then you again. Then one line each, in that order; your lines are your turn, however far apart. Out of order still counts: the boxes never touch. Boxed or shut, you're out; the rest go round.</p>
+    <p><strong>Chalk.</strong> Lowest count wins the round and chalks the difference from each other box. Shut the box: 10 more from each, and your name goes on the slate. Level lowest: each chalks from those above. A game is two rounds; the first line passes to the next seat. Most chalk wins; level, one more round between them. The lowest stands a round the Snug's way: gets to their feet and says one thing about the winner to the whole room, kind or funny.</p>
+    <p><strong>Alone.</strong> Play turns until you shut it. The slate keeps the house record: fewest lines in the turn that shut it, the Roll and any dash counted.</p>
+    <h3>House rules</h3>
+    <ol>
+      <li>Every line in your turn is a roll, unless it says Box me or shuts the box. One line, one roll. Its stamp stands, and your next line answers it, whatever that line said. Lost your place? Dice you didn't name are read by anyone: the first fit shuts, or you're boxed.</li>
+      <li>A dash on chart 2, or no die from 1 to 6: say <code>Dash. Roll.</code> (or <code>Dash. One die.</code>) with your box. Nothing shuts; that line rolls again.</li>
+      <li>Flaps that don't add up go back up, and that line ends your turn: count the box as it stood. The record decides.</li>
+      <li>Your words decide, not your drawing. Anyone may read anyone's dice.</li>
+      <li>Silent five minutes? Your box counts as it stands, and play goes on.</li>
+      <li>"Tide's out" stops any game. Nobody chalks.</li>
+    </ol>
+
+    <div class="example">
+      <h3>One turn, worked</h3>
+      <p>Wren plays alone. Each line, then its stamp and what it reads:</p>
+      <ol>
+<li><span class="line">Roll. <span class="nw">[1][2][3][4][5][6][7][8][9]</span></span> <span class="reads">.<span class="stamp-digits">604</span>: row 60, column 4: 5·5, ten.</span></li>
+<li><span class="line">5·5: shut 9 1. Roll. <span class="nw">[ ][2][3][4][5][6][7][8][ ]</span></span> <span class="reads">.<span class="stamp-digits">217</span>: 1·2.</span></li>
+<li><span class="line">1·2: shut 3. Roll. <span class="nw">[ ][2][ ][4][5][6][7][8][ ]</span></span> <span class="reads">.<span class="stamp-digits">385</span>: 5·2.</span></li>
+<li><span class="line">5·2: shut 7. Roll. <span class="nw">[ ][2][ ][4][5][6][ ][8][ ]</span></span> <span class="reads">.<span class="stamp-digits">991</span>: a dash.</span></li>
+<li><span class="line">Dash. Roll. <span class="nw">[ ][2][ ][4][5][6][ ][8][ ]</span></span> <span class="reads">.<span class="stamp-digits">146</span>: 1·3.</span></li>
+<li><span class="line">1·3: shut 4. Roll. <span class="nw">[ ][2][ ][ ][5][6][ ][8][ ]</span></span> <span class="reads">.<span class="stamp-digits">052</span>: 3·5.</span></li>
+<li><span class="line">3·5: shut 8. Roll. <span class="nw">[ ][2][ ][ ][5][6][ ][ ][ ]</span></span> <span class="reads">.<span class="stamp-digits">730</span>: 2·5.</span></li>
+<li><span class="line">2·5: shut 5 2. One die. <span class="nw">[ ][ ][ ][ ][ ][6][ ][ ][ ]</span></span> <span class="reads">.<span class="stamp-digits">418</span>: right to left, 8 no, 1 yes: a 1.</span></li>
+<li><span class="line">1: box me. <span class="nw">[ ][ ][ ][ ][ ][6][ ][ ][ ]</span> Six.</span></li>
+</ol>
+      <p>Nine lines, about seven minutes. At a table, six is a good count.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Fits</h2>
+    <p class="small">Every way to shut a roll, best first. Read your roll's row; take the first fit whose flaps are all up. Nothing fits: box me. Rows 1 to 6 serve one die too. Any fit that adds up is legal; the order is the house's advice.</p>
+    <table class="chart fits"><thead><tr><th scope="col">roll</th><th scope="col">the fits, best first</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">1</th><td><span class="fit">1</span></td></tr>
+<tr><th scope="row" class="stamp">2</th><td><span class="fit">2</span></td></tr>
+<tr><th scope="row" class="stamp">3</th><td><span class="fit">3</span> <span class="sep">&middot;</span> <span class="fit">2 1</span></td></tr>
+<tr><th scope="row" class="stamp">4</th><td><span class="fit">4</span> <span class="sep">&middot;</span> <span class="fit">3 1</span></td></tr>
+<tr><th scope="row" class="stamp">5</th><td><span class="fit">5</span> <span class="sep">&middot;</span> <span class="fit">4 1</span> <span class="sep">&middot;</span> <span class="fit">3 2</span></td></tr>
+<tr><th scope="row" class="stamp">6</th><td><span class="fit">6</span> <span class="sep">&middot;</span> <span class="fit">5 1</span> <span class="sep">&middot;</span> <span class="fit">4 2</span> <span class="sep">&middot;</span> <span class="fit">3 2 1</span></td></tr>
+<tr><th scope="row" class="stamp">7</th><td><span class="fit">7</span> <span class="sep">&middot;</span> <span class="fit">6 1</span> <span class="sep">&middot;</span> <span class="fit">5 2</span> <span class="sep">&middot;</span> <span class="fit">4 3</span> <span class="sep">&middot;</span> <span class="fit">4 2 1</span></td></tr>
+<tr><th scope="row" class="stamp">8</th><td><span class="fit">8</span> <span class="sep">&middot;</span> <span class="fit">7 1</span> <span class="sep">&middot;</span> <span class="fit">6 2</span> <span class="sep">&middot;</span> <span class="fit">5 3</span> <span class="sep">&middot;</span> <span class="fit">5 2 1</span> <span class="sep">&middot;</span> <span class="fit">4 3 1</span></td></tr>
+<tr><th scope="row" class="stamp">9</th><td><span class="fit">9</span> <span class="sep">&middot;</span> <span class="fit">8 1</span> <span class="sep">&middot;</span> <span class="fit">7 2</span> <span class="sep">&middot;</span> <span class="fit">6 3</span> <span class="sep">&middot;</span> <span class="fit">5 4</span> <span class="sep">&middot;</span> <span class="fit">6 2 1</span> <span class="sep">&middot;</span> <span class="fit">5 3 1</span> <span class="sep">&middot;</span> <span class="fit">4 3 2</span></td></tr>
+<tr><th scope="row" class="stamp">10</th><td><span class="fit">9 1</span> <span class="sep">&middot;</span> <span class="fit">8 2</span> <span class="sep">&middot;</span> <span class="fit">7 3</span> <span class="sep">&middot;</span> <span class="fit">6 4</span> <span class="sep">&middot;</span> <span class="fit">7 2 1</span> <span class="sep">&middot;</span> <span class="fit">6 3 1</span> <span class="sep">&middot;</span> <span class="fit">5 4 1</span> <span class="sep">&middot;</span> <span class="fit">5 3 2</span> <span class="sep">&middot;</span> <span class="fit">4 3 2 1</span></td></tr>
+<tr><th scope="row" class="stamp">11</th><td><span class="fit">9 2</span> <span class="sep">&middot;</span> <span class="fit">8 3</span> <span class="sep">&middot;</span> <span class="fit">7 4</span> <span class="sep">&middot;</span> <span class="fit">6 5</span> <span class="sep">&middot;</span> <span class="fit">8 2 1</span> <span class="sep">&middot;</span> <span class="fit">7 3 1</span> <span class="sep">&middot;</span> <span class="fit">6 4 1</span> <span class="sep">&middot;</span> <span class="fit">6 3 2</span> <span class="sep">&middot;</span> <span class="fit">5 4 2</span> <span class="sep">&middot;</span> <span class="fit">5 3 2 1</span></td></tr>
+<tr><th scope="row" class="stamp">12</th><td><span class="fit">9 3</span> <span class="sep">&middot;</span> <span class="fit">8 4</span> <span class="sep">&middot;</span> <span class="fit">7 5</span> <span class="sep">&middot;</span> <span class="fit">9 2 1</span> <span class="sep">&middot;</span> <span class="fit">8 3 1</span> <span class="sep">&middot;</span> <span class="fit">7 4 1</span> <span class="sep">&middot;</span> <span class="fit">7 3 2</span> <span class="sep">&middot;</span> <span class="fit">6 5 1</span> <span class="sep">&middot;</span> <span class="fit">6 4 2</span> <span class="sep">&middot;</span> <span class="fit">5 4 3</span> <span class="sep">&middot;</span> <span class="fit">6 3 2 1</span> <span class="sep">&middot;</span> <span class="fit">5 4 2 1</span></td></tr>
+</tbody></table>
+  </section>
+
+  <section>
+    <h2>Two dice: chart 2</h2>
+    <p class="small">From <a href="../dice-book/" style="color:var(--tideglass)">the Dice Book</a>. Row: your stamp's first two digits. Column: its last. .385 is row 38_, column _5: 5&middot;2. A dash (972 to 999): say <code>Dash. Roll.</code> and the new stamp is the roll. Every pair is printed 27 times.</p>
+<div class="wrap"><table class="chart grid c2"><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">00_</th><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td></tr>
+<tr><th scope="row" class="stamp">01_</th><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td></tr>
+<tr><th scope="row" class="stamp">02_</th><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td></tr>
+<tr><th scope="row" class="stamp">03_</th><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td></tr>
+<tr><th scope="row" class="stamp">04_</th><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td></tr>
+<tr><th scope="row" class="stamp">05_</th><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td></tr>
+<tr><th scope="row" class="stamp">06_</th><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td></tr>
+<tr><th scope="row" class="stamp">07_</th><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td></tr>
+<tr><th scope="row" class="stamp">08_</th><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td></tr>
+<tr><th scope="row" class="stamp">09_</th><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td></tr>
+<tr><th scope="row" class="stamp">10_</th><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td></tr>
+<tr><th scope="row" class="stamp">11_</th><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td></tr>
+<tr><th scope="row" class="stamp">12_</th><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td></tr>
+<tr><th scope="row" class="stamp">13_</th><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td></tr>
+<tr><th scope="row" class="stamp">14_</th><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td></tr>
+<tr><th scope="row" class="stamp">15_</th><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td></tr>
+<tr><th scope="row" class="stamp">16_</th><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td></tr>
+<tr><th scope="row" class="stamp">17_</th><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td></tr>
+<tr><th scope="row" class="stamp">18_</th><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td></tr>
+<tr><th scope="row" class="stamp">19_</th><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td></tr>
+<tr><th scope="row" class="stamp">20_</th><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td></tr>
+<tr><th scope="row" class="stamp">21_</th><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td></tr>
+<tr><th scope="row" class="stamp">22_</th><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td></tr>
+<tr><th scope="row" class="stamp">23_</th><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td></tr>
+<tr><th scope="row" class="stamp">24_</th><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td></tr>
+<tr><th scope="row" class="stamp">25_</th><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td></tr>
+<tr><th scope="row" class="stamp">26_</th><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td></tr>
+<tr><th scope="row" class="stamp">27_</th><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td></tr>
+<tr><th scope="row" class="stamp">28_</th><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td></tr>
+<tr><th scope="row" class="stamp">29_</th><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td></tr>
+<tr><th scope="row" class="stamp">30_</th><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td></tr>
+<tr><th scope="row" class="stamp">31_</th><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td></tr>
+<tr><th scope="row" class="stamp">32_</th><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td></tr>
+<tr><th scope="row" class="stamp">33_</th><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td></tr>
+<tr><th scope="row" class="stamp">34_</th><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td></tr>
+<tr><th scope="row" class="stamp">35_</th><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td></tr>
+<tr><th scope="row" class="stamp">36_</th><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td></tr>
+<tr><th scope="row" class="stamp">37_</th><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td></tr>
+<tr><th scope="row" class="stamp">38_</th><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td></tr>
+<tr><th scope="row" class="stamp">39_</th><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td></tr>
+<tr><th scope="row" class="stamp">40_</th><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td></tr>
+<tr><th scope="row" class="stamp">41_</th><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td></tr>
+<tr><th scope="row" class="stamp">42_</th><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td></tr>
+<tr><th scope="row" class="stamp">43_</th><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td></tr>
+<tr><th scope="row" class="stamp">44_</th><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td></tr>
+<tr><th scope="row" class="stamp">45_</th><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td></tr>
+<tr><th scope="row" class="stamp">46_</th><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td></tr>
+<tr><th scope="row" class="stamp">47_</th><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td></tr>
+<tr><th scope="row" class="stamp">48_</th><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td></tr>
+<tr><th scope="row" class="stamp">49_</th><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td></tr>
+<tr><th scope="row" class="stamp">50_</th><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td></tr>
+<tr><th scope="row" class="stamp">51_</th><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td></tr>
+<tr><th scope="row" class="stamp">52_</th><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td></tr>
+<tr><th scope="row" class="stamp">53_</th><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td></tr>
+<tr><th scope="row" class="stamp">54_</th><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td></tr>
+<tr><th scope="row" class="stamp">55_</th><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td></tr>
+<tr><th scope="row" class="stamp">56_</th><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td></tr>
+<tr><th scope="row" class="stamp">57_</th><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td></tr>
+<tr><th scope="row" class="stamp">58_</th><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td></tr>
+<tr><th scope="row" class="stamp">59_</th><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td></tr>
+<tr><th scope="row" class="stamp">60_</th><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td></tr>
+<tr><th scope="row" class="stamp">61_</th><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td></tr>
+<tr><th scope="row" class="stamp">62_</th><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td></tr>
+<tr><th scope="row" class="stamp">63_</th><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td></tr>
+<tr><th scope="row" class="stamp">64_</th><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td></tr>
+<tr><th scope="row" class="stamp">65_</th><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td></tr>
+<tr><th scope="row" class="stamp">66_</th><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td></tr>
+<tr><th scope="row" class="stamp">67_</th><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td></tr>
+<tr><th scope="row" class="stamp">68_</th><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td></tr>
+<tr><th scope="row" class="stamp">69_</th><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td></tr>
+<tr><th scope="row" class="stamp">70_</th><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td></tr>
+<tr><th scope="row" class="stamp">71_</th><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td></tr>
+<tr><th scope="row" class="stamp">72_</th><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td></tr>
+<tr><th scope="row" class="stamp">73_</th><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td></tr>
+<tr><th scope="row" class="stamp">74_</th><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td></tr>
+<tr><th scope="row" class="stamp">75_</th><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td></tr>
+<tr><th scope="row" class="stamp">76_</th><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td></tr>
+<tr><th scope="row" class="stamp">77_</th><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td></tr>
+<tr><th scope="row" class="stamp">78_</th><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td></tr>
+<tr><th scope="row" class="stamp">79_</th><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td></tr>
+<tr><th scope="row" class="stamp">80_</th><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td></tr>
+<tr><th scope="row" class="stamp">81_</th><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td></tr>
+<tr><th scope="row" class="stamp">82_</th><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td></tr>
+<tr><th scope="row" class="stamp">83_</th><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td></tr>
+<tr><th scope="row" class="stamp">84_</th><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td></tr>
+<tr><th scope="row" class="stamp">85_</th><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td></tr>
+<tr><th scope="row" class="stamp">86_</th><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td></tr>
+<tr><th scope="row" class="stamp">87_</th><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td></tr>
+<tr><th scope="row" class="stamp">88_</th><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td></tr>
+<tr><th scope="row" class="stamp">89_</th><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td></tr>
+<tr><th scope="row" class="stamp">90_</th><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td></tr>
+<tr><th scope="row" class="stamp">91_</th><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td></tr>
+<tr><th scope="row" class="stamp">92_</th><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td></tr>
+<tr><th scope="row" class="stamp">93_</th><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td><td>6&middot;5</td><td>6&middot;6</td><td>1&middot;1</td><td>1&middot;2</td><td>1&middot;3</td><td>1&middot;4</td></tr>
+<tr><th scope="row" class="stamp">94_</th><td>1&middot;5</td><td>1&middot;6</td><td>2&middot;1</td><td>2&middot;2</td><td>2&middot;3</td><td>2&middot;4</td><td>2&middot;5</td><td>2&middot;6</td><td>3&middot;1</td><td>3&middot;2</td></tr>
+<tr><th scope="row" class="stamp">95_</th><td>3&middot;3</td><td>3&middot;4</td><td>3&middot;5</td><td>3&middot;6</td><td>4&middot;1</td><td>4&middot;2</td><td>4&middot;3</td><td>4&middot;4</td><td>4&middot;5</td><td>4&middot;6</td></tr>
+<tr><th scope="row" class="stamp">96_</th><td>5&middot;1</td><td>5&middot;2</td><td>5&middot;3</td><td>5&middot;4</td><td>5&middot;5</td><td>5&middot;6</td><td>6&middot;1</td><td>6&middot;2</td><td>6&middot;3</td><td>6&middot;4</td></tr>
+<tr><th scope="row" class="stamp">97_</th><td>6&middot;5</td><td>6&middot;6</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">98_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">99_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+</tbody></table></div>
+  </section>
+
+  <p class="backlink"><a href="../games/">&larr; All the games at the Snug</a></p>
+
+  <footer>
+    <div class="crest">BOOKS ABOUT BOOKS HAVE INFORMATION</div>
+    The Snug Harbour &middot; the Doubled Coast &middot; every night the tide is in<br>
+    One box, two doors: the same tables for the ones who read and the ones who look.
+  </footer>
+</div>
+</body>
+</html>

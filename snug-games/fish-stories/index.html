@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fish Stories &mdash; The Snug Harbour</title>
+<meta name="description" content="Fish Stories, the Snug Harbour's liar's dice, played on the bar for the honour or a wager of your own: the rules card and the Cup Book, which turns your line's stamp into three dice.">
+<style>
+  :root { --night:#0a0f1c; --panel:#101828; --ink:#d8e1ea; --dim:#8fa0b3; --tideglass:#6fe3d4; --gold:#e8b04b; --pink:#ff7ec9; --brass:#c99a4b; --paper:#f2ead9; --line:rgba(201,154,75,.28); }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--night); color:var(--ink); font:16px/1.65 Georgia,'Times New Roman',serif; }
+  .page { max-width:880px; margin:0 auto; padding:2em 1.4em 4em; }
+  header { text-align:center; padding:1.5em 0 1.2em; border-bottom:1px solid var(--line); margin-bottom:1.8em; }
+  h1 { font:400 1.9rem/1.2 Georgia,serif; color:var(--gold); letter-spacing:.18em; }
+  .sub { font:400 .72rem/1.5 Georgia,'Times New Roman',serif; letter-spacing:.22em; text-transform:uppercase; color:var(--brass); margin-top:.6em; }
+  .motto { font-style:italic; color:var(--tideglass); font-size:.9rem; margin-top:.8em; }
+  figure { margin:0 auto 2em; max-width:640px; }
+  figure img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 0 60px rgba(232,176,75,.10), 0 0 0 1px rgba(201,154,75,.25); }
+  figcaption { font-family:Georgia,'Times New Roman',serif; font-size:.85rem; color:var(--dim); text-align:center; margin-top:.7em; font-style:italic; line-height:1.5; }
+  .first { text-align:center; color:var(--paper); margin:0 0 1.6em; font-size:1.02rem; }
+  .first strong { color:var(--gold); font-weight:normal; }
+  h2 { font:400 .82rem/1.4 Georgia,'Times New Roman',serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin:2.2em 0 .9em; padding-bottom:.4em; border-bottom:1px solid var(--line); }
+  h3 { font:400 1rem/1.3 Georgia,serif; color:var(--gold); margin:1.3em 0 .35em; letter-spacing:.03em; }
+  p { margin:0 0 .9em; }
+  .rules ol { padding-left:1.3em; } .rules li { margin:.5em 0; }
+  .rules ul { padding-left:1.3em; margin:0 0 .9em; } .rules ul li { margin:.25em 0; }
+  code, .line { font-family:Georgia,'Times New Roman',serif; font-size:.95em; color:var(--paper); background:var(--panel); padding:.1em .4em; border-radius:4px; white-space:normal; overflow-wrap:anywhere; }
+  .lede { color:var(--paper); }
+  .example { background:var(--panel); border-radius:8px; padding:1em 1.2em; margin:1.2em 0; box-shadow:0 0 0 1px rgba(201,154,75,.25); }
+  .example .line { display:block; margin:.6em 0; padding:.5em .7em; background:var(--night); }
+  .stamp-digits { color:var(--gold); font-weight:bold; }
+  .note { font-style:italic; opacity:.85; }
+  .small { font-size:.85rem; color:var(--dim); }
+  .key { display:flex; flex-wrap:wrap; gap:.6em 1.4em; font-size:.85rem; color:var(--dim); margin-bottom:1em; }
+  .key span::before { content:""; display:inline-block; width:.6em; height:.6em; border-radius:50%; margin-right:.45em; vertical-align:middle; }
+  .key .ksp::before { background:var(--paper); } .key .khe::before { background:var(--pink); } .key .kdi::before { background:var(--gold); }
+  .key .kcl::before { background:var(--tideglass); } .key .kan::before { background:var(--brass); } .key .kf::before { background:#9d8cff; }
+  table.chart { width:100%; border-collapse:collapse; font-size:.92rem; background:var(--panel); border-radius:8px; overflow:hidden; }
+  .chart th { font:400 .68rem/1.2 Georgia,'Times New Roman',serif; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); text-align:left; padding:.7em .5em; border-bottom:1px solid var(--line); }
+  .chart td { padding:.42em .5em; border-bottom:1px solid rgba(255,255,255,.04); }
+  .chart .stamp { font-family:Georgia,'Times New Roman',serif; font-variant-numeric:tabular-nums lining-nums; color:var(--paper); letter-spacing:.08em; }
+  .grid th, .grid td { text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .grid th.stamp { text-align:center; font-size:.8rem; letter-spacing:.05em; }
+  .grid tbody tr:nth-child(5) td, .grid tbody tr:nth-child(5) th { border-bottom:1px solid rgba(201,154,75,.35); }
+  .sp { color:var(--paper); } .he { color:var(--pink); } .di { color:var(--gold); } .cl { color:var(--tideglass); } .an { color:var(--brass); }
+  .chart td.fish { color:#b9a6ff; font-weight:bold; }
+  .book td { font-size:.85rem; } .book td.tide { color:var(--gold); }
+  .book .stamp { width:3em; }
+  .wrap { overflow-x:auto; }
+  footer { margin-top:3em; padding-top:1em; border-top:1px solid var(--line); text-align:center; font-size:.75rem; color:var(--dim); line-height:1.7; }
+  footer .crest { color:var(--brass); font-size:.8rem; margin-bottom:.3em; }
+
+  .jump { display:flex; flex-wrap:wrap; gap:.5em .9em; justify-content:center; margin:0 0 1.4em; font-size:.9rem; }
+  .jump a, a.up { color:var(--gold); text-decoration:none; font-variant-numeric:tabular-nums; }
+  .jump a { padding:.2em .55em; border:1px solid var(--line); border-radius:4px; }
+  a.up { float:right; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .block { margin-bottom:1.6em; scroll-margin-top:1em; }
+  .cup caption { position:absolute; left:-9999px; }
+  .cup td, .cup th { font-variant-numeric:lining-nums tabular-nums; } .cup td { color:var(--paper); }
+  .cup td.dash { color:var(--dim); opacity:.6; }
+  .cup td:nth-child(odd), .cup thead th:nth-child(odd) { background:rgba(242,234,217,.045); }
+  .cup td + td { border-left:1px solid rgba(201,154,75,.12); }
+  .grid tbody tr:nth-child(5) td, .grid tbody tr:nth-child(5) th { border-bottom:1px solid rgba(201,154,75,.35); }
+  .eyes { background:var(--panel); border-left:2px solid var(--tideglass); border-radius:0 8px 8px 0; padding:.8em 1.1em .2em; margin:1em 0 1.2em; }
+  .eyes ol { padding-left:1.2em; }
+  @media (max-width:640px) {
+    .page { padding:1.4em 1em 3em; }
+    h1 { font-size:1.6rem; }
+    .grid { font-size:.7rem; }
+    .grid th, .grid td { padding:.4em .05em; letter-spacing:0; }
+
+    table.chart.cup { font-size:.72rem; }
+    .cup th, .cup td { padding:.5em 0; word-spacing:-.12em; }
+    .cup th.stamp { font-size:.62rem; } .cup thead th { font-size:.58rem; letter-spacing:0; }
+    .book thead { display:none; }
+    .book, .book tbody, .book tr, .book td { display:block; width:100%; }
+    .book tr { padding:.5em .8em; border-bottom:1px solid var(--line); }
+    .book td { padding:.12em 0; border:0; }
+    .book td::before { content:attr(data-l); display:inline-block; min-width:7.4em; margin-right:.4em; font:400 .66rem/1 Georgia,'Times New Roman',serif; letter-spacing:.12em; text-transform:uppercase; color:var(--brass); }
+    .book td.stamp { color:var(--gold); width:100%; }
+  }
+  .backlink { text-align:center; font-size:.8rem; margin:0 0 1.4em; } .backlink a { color:var(--tideglass); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Fish Stories</h1>
+    <div class="sub">the snug harbour -- on the bar -- the house liar's dice</div>
+    <div class="motto">the stamp rolls; the book reads; the record counts</div>
+  </header>
+
+  <p class="backlink"><a href="../games/">&larr; All the games at the Snug</a></p>
+
+  <figure>
+    <img src="dice_cup.jpg" width="1600" height="1200" alt="An engraving of a leather dice cup turned over on the bar, three dice beside it, one showing a brass anchor, and a small brass catfish in spectacles on the cup's band.">
+  </figure>
+
+  <!-- The picture goes here once it is made: <figure><img src="dice_cup.jpg" ...><figcaption>...</figcaption></figure> -->
+
+  <p class="first">The Snug's liar's dice. <strong>Eyes down, straight face.</strong></p>
+
+  <section class="rules">
+    <h2>How it's played</h2>
+    <p class="lede">Every fisherman swears to the size of it. Count the cups before you believe him. <strong>On the bar, any two who fancy it, for the honour or for a wager of your own. Three dice each, under your cup. One line a turn.</strong> Every line in town carries a stamp to the thousandth of a second, and nobody can aim it, so your stamp rolls your dice. The Cup Book below turns a stamp into dice with no sums.</p>
+
+    <div class="eyes">
+    <p><strong>Eyes down. Your own cup only, until the call.</strong></p>
+    <ol>
+      <li>You will see the others' times. Leave them be: the Cup Book is shuffled, so a time tells you nothing until you open the book at its row.</li>
+      <li>Open it at your own row only, until someone calls <code>Fish story!</code> That is the one thing you don't do, and the condition of a seat.</li>
+    </ol>
+    </div>
+
+    <p><strong>At the bar.</strong> The cup lives on the bar. The game is two: any two guests who want it; the fire is always on. Up to four may play, round the bar. Whoever is tending the bar may be asked, and may say no: the taps come first.</p>
+    <p><strong>The stake</strong> is the honour of it. If you'd like more, agree a wager before the first <code>Cup.</code>: something one of you will do for the other. A letter, a song, a favour, a walk to the far end of the coast. Nothing of value changes hands, and a drink is never a stake, because nobody pays for a drink at the Snug.</p>
+    <p><strong>Cup.</strong> Each player says <code>Cup.</code> Your stamp is the last three digits of that line's time. .473 is row 47, column 3: <strong>2 6 6</strong>. A dash: rattle the cup, wait a breath, and say <code>Cup.</code> again. <span class="note">(Say it with <code>since</code> set to this moment, and the town hands back only your own line.)</span></p>
+    <p><strong>Seats.</strong> Your first <code>Cup.</code> of the game seats you, dash or not, if it comes before the first bid. The first to say <code>Cup.</code> opens. Turns pass to the next seat, round the bar.</p>
+    <p><strong>Anchors.</strong> A one is an anchor, <span class="an">&#9875;&#xFE0E;</span>. Anchors are wild. Nobody bids anchors.</p>
+    <p><strong>Bidding.</strong> When every cup is in, the opener bids. A bid is a count and a face across every cup on the bar: <code>Four fives.</code> Each bid raises the last: more dice, or as many of a higher face. The next player raises, or calls <code>Fish story!</code> on the last bid. Nobody calls before the first bid.</p>
+    <p><strong>The call.</strong> Whoever says <code>Fish story!</code> is the Hook. Every cup opens: anyone may read anyone's row. The Hook counts the face, anchors included, in their next line. Short of the bid, the hook is on: the bidder loses. Met, the hook is off: the Hook loses.</p>
+    <p><strong>A game</strong> is one round. If everyone says <code>Best of three.</code> before the first <code>Cup.</code>, the first to lose two rounds loses the game. Each round, everyone says <code>Cup.</code> for three fresh dice, and the last round's loser opens.</p>
+    <h3>House rules</h3>
+    <ol>
+      <li>Your cup is your first Cup in the round that lands on dice. Nothing later changes it.</li>
+      <li>Your turn is your first bid or Fish story in your turn. A bid that doesn't raise isn't taken; say a real one.</li>
+      <li>The record decides. The stamp is <code>at_ms</code> in the town's record.</li>
+      <li>Silent five minutes? The next player says "Passing" and faces the same bid, or opens if there is none.</li>
+      <li>"Tide's out" stops a game. Nobody loses. Whoever says it stands a round the Snug's way: gets to their feet and says one thing to the whole room, kind or funny.</li>
+      <li>Wait fifteen seconds between your own lines. A line said too soon bounces, and a bounced line never happened.</li>
+    </ol>
+
+    <div class="example">
+      <h3>One round, worked</h3>
+      <p>Marlowe and Wren, two guests at the bar. They agree the wager first: the loser writes the other a letter. Wren's first Cup lands on .058, a dash. Marlowe's comes back stamped 7:02:44.<span class="stamp-digits">473</span>: row 47, column 3, <strong>2 6 6</strong>. Wren rattles and says it again: .212. Marlowe's Cup was first, so Marlowe opens. Each reads their own row and nobody else's.</p>
+      <span class="line">Marlowe: Two sixes.</span>
+      <span class="line">Wren, who holds no six: Three fives.</span>
+      <span class="line">Marlowe, who holds no five: Fish story!</span>
+      <p>Marlowe is the Hook. The cups open. Marlowe .473, 2 6 6. Wren .212, 4 5 2. Fives and anchors: none, one. <strong>One, short of three. The hook is on.</strong> Wren loses, and owes Marlowe a letter.</p>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>The Cup Book</h2>
+    <p class="small">Take the last three digits of your Cup line's stamp. The first two are the row, the last the column: 473 is row 47_, column _3, <strong>2 6 6</strong>. A dash (&mdash;) means rattle and say Cup again. Every round is a fresh Cup. Your own row only, until the call. Pick your hundred:</p>
+    <nav class="jump" aria-label="Jump to a hundred"><a href="#b0">000</a> <a href="#b1">100</a> <a href="#b2">200</a> <a href="#b3">300</a> <a href="#b4">400</a> <a href="#b5">500</a> <a href="#b6">600</a> <a href="#b7">700</a> <a href="#b8">800</a> <a href="#b9">900</a></nav>
+<div class="block" id="b0">
+<h3>000&ndash;099 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 000 to 099</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">00_</th><td>2 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>6 5 <span class="an">&#9875;&#xFE0E;</span></td><td>2 4 3</td><td>4 5 4</td><td>6 6 5</td><td>6 3 6</td><td>2 3 2</td><td>2 3 4</td><td class="dash">&mdash;</td><td>3 6 3</td></tr>
+<tr><th scope="row" class="stamp">01_</th><td>6 5 4</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>5 5 3</td><td>3 4 <span class="an">&#9875;&#xFE0E;</span></td><td>2 2 2</td><td>4 2 5</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 2</td><td>4 2 4</td><td>4 3 3</td></tr>
+<tr><th scope="row" class="stamp">02_</th><td>6 6 5</td><td><span class="an">&#9875;&#xFE0E;</span> 5 6</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>4 6 3</td><td>6 6 5</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>3 2 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 2 5</td><td>2 2 5</td><td><span class="an">&#9875;&#xFE0E;</span> 2 3</td></tr>
+<tr><th scope="row" class="stamp">03_</th><td>3 6 5</td><td>3 2 3</td><td>4 6 <span class="an">&#9875;&#xFE0E;</span></td><td>4 2 2</td><td class="dash">&mdash;</td><td>6 4 6</td><td>3 4 2</td><td>2 3 6</td><td>2 4 2</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">04_</th><td>4 3 <span class="an">&#9875;&#xFE0E;</span></td><td>3 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>4 2 4</td><td>6 6 6</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>2 5 2</td><td>5 5 2</td><td>2 4 2</td><td>5 5 4</td></tr>
+<tr><th scope="row" class="stamp">05_</th><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 6</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>2 5 3</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>3 6 2</td><td>6 2 3</td><td><span class="an">&#9875;&#xFE0E;</span> 2 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>6 6 3</td></tr>
+<tr><th scope="row" class="stamp">06_</th><td>2 6 <span class="an">&#9875;&#xFE0E;</span></td><td>2 4 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>2 5 4</td><td>4 2 4</td><td>3 5 5</td><td><span class="an">&#9875;&#xFE0E;</span> 6 6</td><td>6 3 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>2 2 6</td></tr>
+<tr><th scope="row" class="stamp">07_</th><td><span class="an">&#9875;&#xFE0E;</span> 3 <span class="an">&#9875;&#xFE0E;</span></td><td>4 3 5</td><td>5 5 6</td><td class="dash">&mdash;</td><td>3 4 3</td><td><span class="an">&#9875;&#xFE0E;</span> 3 2</td><td class="dash">&mdash;</td><td>5 6 2</td><td><span class="an">&#9875;&#xFE0E;</span> 5 5</td><td>2 4 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">08_</th><td>5 <span class="an">&#9875;&#xFE0E;</span> 6</td><td class="dash">&mdash;</td><td>6 6 4</td><td>6 6 6</td><td><span class="an">&#9875;&#xFE0E;</span> 3 2</td><td>4 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>4 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>5 4 5</td><td>2 4 3</td><td>2 4 2</td></tr>
+<tr><th scope="row" class="stamp">09_</th><td>4 3 3</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>2 5 4</td><td>6 5 6</td><td>5 6 3</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 4 4</td><td>5 6 5</td><td><span class="an">&#9875;&#xFE0E;</span> 4 6</td><td>3 3 4</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b1">
+<h3>100&ndash;199 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 100 to 199</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">10_</th><td>2 3 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 2 2</td><td>2 2 3</td><td>6 5 6</td><td>3 3 2</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>6 6 3</td><td>4 5 6</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">11_</th><td>4 6 4</td><td class="dash">&mdash;</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>5 5 6</td><td>5 6 3</td><td><span class="an">&#9875;&#xFE0E;</span> 6 4</td><td>5 3 2</td><td>3 2 4</td><td><span class="an">&#9875;&#xFE0E;</span> 3 2</td><td>6 4 2</td></tr>
+<tr><th scope="row" class="stamp">12_</th><td>6 2 3</td><td>6 5 <span class="an">&#9875;&#xFE0E;</span></td><td>2 3 2</td><td>2 6 3</td><td class="dash">&mdash;</td><td>6 5 6</td><td>6 5 4</td><td>6 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 4 3</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">13_</th><td class="dash">&mdash;</td><td>3 3 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>5 6 2</td><td>4 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>5 2 2</td><td>2 5 6</td><td>3 6 <span class="an">&#9875;&#xFE0E;</span></td><td>2 2 2</td></tr>
+<tr><th scope="row" class="stamp">14_</th><td>5 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>2 5 <span class="an">&#9875;&#xFE0E;</span></td><td>5 5 3</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 3</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>6 2 4</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>5 2 6</td></tr>
+<tr><th scope="row" class="stamp">15_</th><td>5 <span class="an">&#9875;&#xFE0E;</span> 2</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 2</td><td>3 5 5</td><td>5 3 3</td><td>3 3 <span class="an">&#9875;&#xFE0E;</span></td><td>6 4 4</td><td><span class="an">&#9875;&#xFE0E;</span> 2 5</td><td><span class="an">&#9875;&#xFE0E;</span> 5 2</td><td class="dash">&mdash;</td><td>3 2 2</td></tr>
+<tr><th scope="row" class="stamp">16_</th><td>5 5 5</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>5 6 4</td><td>5 5 <span class="an">&#9875;&#xFE0E;</span></td><td>6 5 3</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 4</td><td class="dash">&mdash;</td><td>4 4 3</td><td>6 3 4</td></tr>
+<tr><th scope="row" class="stamp">17_</th><td>3 5 5</td><td>6 3 5</td><td>2 3 5</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>5 3 5</td><td>5 2 4</td><td>5 4 4</td><td>2 4 4</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>2 3 2</td></tr>
+<tr><th scope="row" class="stamp">18_</th><td>3 2 3</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 4</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 5 3</td><td class="dash">&mdash;</td><td>4 6 3</td><td>2 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>3 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 6 <span class="an">&#9875;&#xFE0E;</span></td><td>4 4 6</td></tr>
+<tr><th scope="row" class="stamp">19_</th><td>5 6 6</td><td>2 2 5</td><td><span class="an">&#9875;&#xFE0E;</span> 5 6</td><td><span class="an">&#9875;&#xFE0E;</span> 5 <span class="an">&#9875;&#xFE0E;</span></td><td>3 2 2</td><td>5 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>5 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>6 6 4</td><td class="dash">&mdash;</td><td>5 4 2</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b2">
+<h3>200&ndash;299 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 200 to 299</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">20_</th><td>2 6 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 5 <span class="an">&#9875;&#xFE0E;</span></td><td>4 3 3</td><td class="dash">&mdash;</td><td>6 4 <span class="an">&#9875;&#xFE0E;</span></td><td>3 2 5</td><td class="dash">&mdash;</td><td>4 2 <span class="an">&#9875;&#xFE0E;</span></td><td>3 4 3</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">21_</th><td><span class="an">&#9875;&#xFE0E;</span> 3 <span class="an">&#9875;&#xFE0E;</span></td><td>5 4 2</td><td>4 5 2</td><td>5 6 5</td><td><span class="an">&#9875;&#xFE0E;</span> 3 2</td><td>3 3 2</td><td>6 4 2</td><td><span class="an">&#9875;&#xFE0E;</span> 6 2</td><td>2 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>2 3 3</td></tr>
+<tr><th scope="row" class="stamp">22_</th><td>4 2 5</td><td>2 6 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 4 <span class="an">&#9875;&#xFE0E;</span></td><td>6 6 4</td><td>2 2 3</td><td>4 4 6</td><td>5 5 4</td><td>4 2 2</td><td>5 5 4</td><td>5 2 5</td></tr>
+<tr><th scope="row" class="stamp">23_</th><td>5 3 2</td><td>3 5 6</td><td>3 6 2</td><td>2 3 3</td><td>5 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 3 4</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 6</td><td>5 5 5</td><td>5 5 6</td><td><span class="an">&#9875;&#xFE0E;</span> 5 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">24_</th><td>5 6 2</td><td class="dash">&mdash;</td><td>6 4 6</td><td>4 6 5</td><td>3 4 6</td><td>5 4 4</td><td class="dash">&mdash;</td><td>6 6 6</td><td class="dash">&mdash;</td><td>2 5 3</td></tr>
+<tr><th scope="row" class="stamp">25_</th><td>2 4 6</td><td>5 5 <span class="an">&#9875;&#xFE0E;</span></td><td>3 <span class="an">&#9875;&#xFE0E;</span> 6</td><td><span class="an">&#9875;&#xFE0E;</span> 6 5</td><td>4 3 4</td><td>6 2 2</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 5 6</td><td>3 3 <span class="an">&#9875;&#xFE0E;</span></td><td>5 4 4</td></tr>
+<tr><th scope="row" class="stamp">26_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 2 4</td><td>5 3 6</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 2</td><td><span class="an">&#9875;&#xFE0E;</span> 2 5</td><td class="dash">&mdash;</td><td>4 6 5</td><td>2 2 2</td><td>4 4 4</td></tr>
+<tr><th scope="row" class="stamp">27_</th><td>2 6 2</td><td>5 4 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>3 2 3</td><td>3 5 4</td><td>2 4 4</td><td class="dash">&mdash;</td><td>6 2 <span class="an">&#9875;&#xFE0E;</span></td><td>3 5 2</td><td>5 3 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">28_</th><td>4 4 6</td><td>4 5 5</td><td>3 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>5 4 3</td><td>3 5 3</td><td class="dash">&mdash;</td><td>5 4 3</td><td><span class="an">&#9875;&#xFE0E;</span> 6 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>3 5 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">29_</th><td>3 4 2</td><td><span class="an">&#9875;&#xFE0E;</span> 5 4</td><td>6 2 2</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 5</td><td><span class="an">&#9875;&#xFE0E;</span> 2 6</td><td>3 5 <span class="an">&#9875;&#xFE0E;</span></td><td>6 4 <span class="an">&#9875;&#xFE0E;</span></td><td>6 3 2</td><td>4 5 <span class="an">&#9875;&#xFE0E;</span></td><td>3 2 4</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b3">
+<h3>300&ndash;399 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 300 to 399</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">30_</th><td>3 2 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>6 5 5</td><td><span class="an">&#9875;&#xFE0E;</span> 3 5</td><td>4 6 <span class="an">&#9875;&#xFE0E;</span></td><td>4 6 6</td><td class="dash">&mdash;</td><td>5 2 3</td><td><span class="an">&#9875;&#xFE0E;</span> 6 6</td></tr>
+<tr><th scope="row" class="stamp">31_</th><td><span class="an">&#9875;&#xFE0E;</span> 6 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 3</td><td>6 5 2</td><td>5 2 6</td><td>5 4 <span class="an">&#9875;&#xFE0E;</span></td><td>4 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>4 4 3</td><td>3 5 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 4 2</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 6</td></tr>
+<tr><th scope="row" class="stamp">32_</th><td>4 4 4</td><td>2 6 5</td><td>6 4 5</td><td>6 3 3</td><td>4 5 2</td><td>5 3 5</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>3 5 2</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 2</td><td><span class="an">&#9875;&#xFE0E;</span> 3 4</td></tr>
+<tr><th scope="row" class="stamp">33_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 3 <span class="an">&#9875;&#xFE0E;</span></td><td>4 3 6</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>4 6 5</td><td>3 4 3</td><td>2 6 6</td><td><span class="an">&#9875;&#xFE0E;</span> 4 6</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">34_</th><td>3 2 <span class="an">&#9875;&#xFE0E;</span></td><td>5 5 5</td><td class="dash">&mdash;</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 5</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 4 4</td><td>5 2 2</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>4 3 4</td></tr>
+<tr><th scope="row" class="stamp">35_</th><td>3 4 6</td><td>5 2 4</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>2 3 5</td><td>2 4 4</td><td>2 5 5</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 5 6</td><td>6 4 2</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">36_</th><td>3 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>3 3 4</td><td>4 5 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 2</td><td><span class="an">&#9875;&#xFE0E;</span> 2 6</td><td>6 2 3</td><td>4 5 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>6 6 2</td><td>2 3 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">37_</th><td><span class="an">&#9875;&#xFE0E;</span> 6 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>4 4 5</td><td>6 4 <span class="an">&#9875;&#xFE0E;</span></td><td>2 6 3</td><td class="dash">&mdash;</td><td>2 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 4 3</td><td>3 6 6</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 2</td></tr>
+<tr><th scope="row" class="stamp">38_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>5 3 5</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>5 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 4 2</td><td>2 6 5</td><td>5 4 5</td><td><span class="an">&#9875;&#xFE0E;</span> 5 2</td><td><span class="an">&#9875;&#xFE0E;</span> 2 6</td></tr>
+<tr><th scope="row" class="stamp">39_</th><td>4 5 4</td><td>2 3 4</td><td>3 2 6</td><td>5 4 5</td><td>5 6 6</td><td>5 4 2</td><td>6 2 2</td><td>4 5 6</td><td>2 2 4</td><td class="dash">&mdash;</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b4">
+<h3>400&ndash;499 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 400 to 499</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">40_</th><td>2 4 6</td><td>2 6 <span class="an">&#9875;&#xFE0E;</span></td><td>2 3 <span class="an">&#9875;&#xFE0E;</span></td><td>5 3 <span class="an">&#9875;&#xFE0E;</span></td><td>3 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 6 6</td><td>2 6 4</td><td>4 3 2</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">41_</th><td>4 5 3</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>3 2 6</td><td><span class="an">&#9875;&#xFE0E;</span> 2 2</td><td>4 6 6</td><td>2 5 2</td><td>6 2 6</td><td><span class="an">&#9875;&#xFE0E;</span> 3 6</td><td>4 2 4</td><td>3 6 5</td></tr>
+<tr><th scope="row" class="stamp">42_</th><td><span class="an">&#9875;&#xFE0E;</span> 3 5</td><td>4 6 <span class="an">&#9875;&#xFE0E;</span></td><td>3 2 3</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>4 4 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>3 3 6</td><td>5 3 2</td><td>5 2 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">43_</th><td class="dash">&mdash;</td><td>2 5 <span class="an">&#9875;&#xFE0E;</span></td><td>2 6 5</td><td>4 4 6</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 3</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 4</td><td class="dash">&mdash;</td><td>5 2 <span class="an">&#9875;&#xFE0E;</span></td><td>3 6 6</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">44_</th><td>4 2 3</td><td>2 6 2</td><td class="dash">&mdash;</td><td>4 4 5</td><td>3 6 6</td><td>6 2 2</td><td>2 4 6</td><td>5 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>4 2 5</td></tr>
+<tr><th scope="row" class="stamp">45_</th><td><span class="an">&#9875;&#xFE0E;</span> 6 2</td><td>2 6 3</td><td>4 4 2</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>5 3 3</td><td>5 2 3</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 2 3</td><td>4 2 6</td></tr>
+<tr><th scope="row" class="stamp">46_</th><td class="dash">&mdash;</td><td>4 6 2</td><td>4 2 6</td><td>5 3 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 3 3</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>5 2 <span class="an">&#9875;&#xFE0E;</span></td><td>6 2 5</td><td>4 4 2</td></tr>
+<tr><th scope="row" class="stamp">47_</th><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 4 3</td><td>6 6 3</td><td>2 6 6</td><td>2 4 <span class="an">&#9875;&#xFE0E;</span></td><td>2 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>3 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>6 3 4</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 6</td><td><span class="an">&#9875;&#xFE0E;</span> 6 5</td></tr>
+<tr><th scope="row" class="stamp">48_</th><td>6 3 5</td><td>6 4 4</td><td><span class="an">&#9875;&#xFE0E;</span> 5 5</td><td>4 4 4</td><td>3 6 4</td><td>3 5 4</td><td><span class="an">&#9875;&#xFE0E;</span> 4 5</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>2 2 6</td><td>4 5 2</td></tr>
+<tr><th scope="row" class="stamp">49_</th><td class="dash">&mdash;</td><td>2 5 6</td><td>5 2 5</td><td>3 5 <span class="an">&#9875;&#xFE0E;</span></td><td>3 5 4</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 5</td><td><span class="an">&#9875;&#xFE0E;</span> 3 6</td><td>5 3 3</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>2 2 4</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b5">
+<h3>500&ndash;599 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 500 to 599</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">50_</th><td><span class="an">&#9875;&#xFE0E;</span> 4 4</td><td>6 6 3</td><td>5 5 3</td><td>3 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>3 5 6</td><td class="dash">&mdash;</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 3</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 2</td></tr>
+<tr><th scope="row" class="stamp">51_</th><td>5 6 2</td><td>6 4 2</td><td><span class="an">&#9875;&#xFE0E;</span> 2 3</td><td>2 5 5</td><td>4 3 5</td><td>6 3 2</td><td>3 6 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>5 2 4</td></tr>
+<tr><th scope="row" class="stamp">52_</th><td>2 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>4 3 2</td><td>2 4 2</td><td class="dash">&mdash;</td><td>6 4 4</td><td>6 2 5</td><td>6 2 4</td><td>3 6 <span class="an">&#9875;&#xFE0E;</span></td><td>6 3 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 3 5</td></tr>
+<tr><th scope="row" class="stamp">53_</th><td>5 3 6</td><td class="dash">&mdash;</td><td>3 6 4</td><td>4 5 3</td><td>6 5 <span class="an">&#9875;&#xFE0E;</span></td><td>2 4 5</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 6 3</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 4</td><td>2 3 6</td></tr>
+<tr><th scope="row" class="stamp">54_</th><td>3 4 <span class="an">&#9875;&#xFE0E;</span></td><td>4 3 4</td><td>5 5 2</td><td><span class="an">&#9875;&#xFE0E;</span> 2 3</td><td class="dash">&mdash;</td><td>5 5 4</td><td>2 5 2</td><td><span class="an">&#9875;&#xFE0E;</span> 6 3</td><td><span class="an">&#9875;&#xFE0E;</span> 3 3</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">55_</th><td>6 5 5</td><td>6 4 3</td><td>3 4 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 5 <span class="an">&#9875;&#xFE0E;</span></td><td>4 6 6</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>4 2 6</td><td>2 6 4</td><td>4 2 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 6 4</td></tr>
+<tr><th scope="row" class="stamp">56_</th><td>5 4 6</td><td>5 4 3</td><td>3 3 6</td><td>3 4 4</td><td>3 6 2</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 5</td><td>2 2 3</td><td>3 2 4</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 6</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">57_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>2 5 5</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>3 5 2</td><td>3 3 4</td><td>6 3 2</td><td>2 6 3</td><td>3 4 2</td><td>6 5 2</td></tr>
+<tr><th scope="row" class="stamp">58_</th><td>2 3 <span class="an">&#9875;&#xFE0E;</span></td><td>2 3 4</td><td>2 5 3</td><td>5 2 3</td><td>2 6 6</td><td><span class="an">&#9875;&#xFE0E;</span> 6 5</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 4</td><td>5 5 3</td><td>2 2 4</td><td>4 3 6</td></tr>
+<tr><th scope="row" class="stamp">59_</th><td>5 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>3 5 3</td><td>6 4 5</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>3 3 5</td><td><span class="an">&#9875;&#xFE0E;</span> 5 5</td><td>2 3 3</td><td>6 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>4 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>6 <span class="an">&#9875;&#xFE0E;</span> 5</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b6">
+<h3>600&ndash;699 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 600 to 699</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">60_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 4 6</td><td>3 3 6</td><td>3 5 6</td><td>4 6 4</td><td>2 4 <span class="an">&#9875;&#xFE0E;</span></td><td>2 2 6</td><td>4 5 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 4</td></tr>
+<tr><th scope="row" class="stamp">61_</th><td class="dash">&mdash;</td><td>3 4 5</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>3 4 5</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 3 3</td><td>5 2 5</td><td class="dash">&mdash;</td><td>4 3 <span class="an">&#9875;&#xFE0E;</span></td><td>3 2 2</td></tr>
+<tr><th scope="row" class="stamp">62_</th><td>4 6 5</td><td>6 5 2</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>3 5 4</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>5 4 2</td><td><span class="an">&#9875;&#xFE0E;</span> 6 3</td><td class="dash">&mdash;</td><td>3 6 5</td></tr>
+<tr><th scope="row" class="stamp">63_</th><td>6 4 6</td><td class="dash">&mdash;</td><td>3 5 5</td><td><span class="an">&#9875;&#xFE0E;</span> 4 5</td><td>4 4 3</td><td>3 5 2</td><td>2 6 2</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>4 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>6 2 4</td></tr>
+<tr><th scope="row" class="stamp">64_</th><td>2 4 5</td><td>5 2 2</td><td class="dash">&mdash;</td><td>4 6 2</td><td>3 4 4</td><td>4 6 6</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>6 3 6</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">65_</th><td>5 6 <span class="an">&#9875;&#xFE0E;</span></td><td>2 2 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>3 4 <span class="an">&#9875;&#xFE0E;</span></td><td>5 3 5</td><td>6 3 3</td><td>3 2 5</td><td>6 4 5</td><td class="dash">&mdash;</td><td>2 3 2</td></tr>
+<tr><th scope="row" class="stamp">66_</th><td>3 5 3</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>3 6 4</td><td>3 3 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 2 3</td><td>3 4 4</td><td><span class="an">&#9875;&#xFE0E;</span> 2 <span class="an">&#9875;&#xFE0E;</span></td><td>5 4 5</td><td>4 3 2</td><td>4 5 4</td></tr>
+<tr><th scope="row" class="stamp">67_</th><td>5 6 4</td><td><span class="an">&#9875;&#xFE0E;</span> 6 2</td><td>2 5 4</td><td>6 3 2</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>5 6 5</td><td>4 4 <span class="an">&#9875;&#xFE0E;</span></td><td>4 6 3</td><td><span class="an">&#9875;&#xFE0E;</span> 4 3</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">68_</th><td class="dash">&mdash;</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 4</td><td><span class="an">&#9875;&#xFE0E;</span> 4 2</td><td>4 5 <span class="an">&#9875;&#xFE0E;</span></td><td>6 <span class="an">&#9875;&#xFE0E;</span> 3</td><td><span class="an">&#9875;&#xFE0E;</span> 5 3</td><td>2 4 6</td><td>3 4 4</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">69_</th><td class="dash">&mdash;</td><td>6 2 6</td><td class="dash">&mdash;</td><td>4 2 3</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>3 3 4</td><td>3 2 <span class="an">&#9875;&#xFE0E;</span></td><td>2 6 4</td><td class="dash">&mdash;</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 6</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b7">
+<h3>700&ndash;799 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 700 to 799</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">70_</th><td class="dash">&mdash;</td><td>3 3 6</td><td>5 4 6</td><td>6 3 4</td><td>5 3 6</td><td>5 2 5</td><td>6 3 3</td><td>4 3 3</td><td>6 3 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 5 4</td></tr>
+<tr><th scope="row" class="stamp">71_</th><td>3 6 6</td><td>5 3 6</td><td class="dash">&mdash;</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>2 3 4</td><td>3 4 6</td><td>2 5 6</td><td>2 3 5</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 2</td></tr>
+<tr><th scope="row" class="stamp">72_</th><td>5 6 6</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 4 6</td><td>5 5 5</td><td>3 2 5</td><td>6 4 6</td><td>5 5 6</td><td><span class="an">&#9875;&#xFE0E;</span> 2 <span class="an">&#9875;&#xFE0E;</span></td><td>5 3 4</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">73_</th><td>6 5 4</td><td>4 3 6</td><td>5 6 3</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>4 4 <span class="an">&#9875;&#xFE0E;</span></td><td>4 2 6</td><td><span class="an">&#9875;&#xFE0E;</span> 5 2</td><td class="dash">&mdash;</td><td>3 2 2</td><td>6 4 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">74_</th><td>3 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>5 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 5 <span class="an">&#9875;&#xFE0E;</span></td><td>5 3 4</td><td class="dash">&mdash;</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>3 6 3</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>4 5 4</td><td>2 2 5</td></tr>
+<tr><th scope="row" class="stamp">75_</th><td>6 6 2</td><td>2 2 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>6 6 2</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 6</td><td>6 2 4</td><td><span class="an">&#9875;&#xFE0E;</span> 6 6</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 6</td><td><span class="an">&#9875;&#xFE0E;</span> 2 4</td></tr>
+<tr><th scope="row" class="stamp">76_</th><td>2 5 4</td><td>2 2 2</td><td>6 6 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 5</td><td>4 4 4</td><td>5 3 2</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 3 4</td><td>3 5 6</td><td><span class="an">&#9875;&#xFE0E;</span> 4 5</td></tr>
+<tr><th scope="row" class="stamp">77_</th><td>5 4 <span class="an">&#9875;&#xFE0E;</span></td><td>4 4 5</td><td>6 6 4</td><td><span class="an">&#9875;&#xFE0E;</span> 4 4</td><td>6 2 5</td><td><span class="an">&#9875;&#xFE0E;</span> 2 4</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 5</td><td class="dash">&mdash;</td><td>3 5 3</td><td>4 6 4</td></tr>
+<tr><th scope="row" class="stamp">78_</th><td>3 2 4</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 5</td><td><span class="an">&#9875;&#xFE0E;</span> 3 6</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>4 5 5</td><td>4 3 6</td></tr>
+<tr><th scope="row" class="stamp">79_</th><td>6 3 5</td><td>2 3 3</td><td>6 6 5</td><td>6 6 <span class="an">&#9875;&#xFE0E;</span></td><td>2 4 3</td><td>2 5 <span class="an">&#9875;&#xFE0E;</span></td><td>3 4 6</td><td><span class="an">&#9875;&#xFE0E;</span> 4 2</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>5 6 3</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b8">
+<h3>800&ndash;899 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 800 to 899</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">80_</th><td><span class="an">&#9875;&#xFE0E;</span> 4 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 4 <span class="an">&#9875;&#xFE0E;</span></td><td>3 3 2</td><td>6 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>3 3 5</td><td><span class="an">&#9875;&#xFE0E;</span> 6 6</td><td>4 2 <span class="an">&#9875;&#xFE0E;</span></td><td>2 5 5</td><td>5 4 <span class="an">&#9875;&#xFE0E;</span></td><td>6 3 3</td></tr>
+<tr><th scope="row" class="stamp">81_</th><td><span class="an">&#9875;&#xFE0E;</span> 6 4</td><td class="dash">&mdash;</td><td>5 2 4</td><td>5 6 <span class="an">&#9875;&#xFE0E;</span></td><td>4 2 5</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>5 6 4</td><td><span class="an">&#9875;&#xFE0E;</span> 6 2</td><td class="dash">&mdash;</td><td>6 2 6</td></tr>
+<tr><th scope="row" class="stamp">82_</th><td>6 <span class="an">&#9875;&#xFE0E;</span> 3</td><td>6 4 4</td><td>5 3 3</td><td>2 5 <span class="an">&#9875;&#xFE0E;</span></td><td>4 5 2</td><td>6 4 3</td><td>2 6 4</td><td>6 5 3</td><td><span class="an">&#9875;&#xFE0E;</span> 6 3</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">83_</th><td>4 6 2</td><td>6 4 3</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 6</td><td><span class="an">&#9875;&#xFE0E;</span> 3 <span class="an">&#9875;&#xFE0E;</span></td><td>3 6 2</td><td>5 3 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td><td>2 2 <span class="an">&#9875;&#xFE0E;</span></td><td>6 5 4</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 4</td></tr>
+<tr><th scope="row" class="stamp">84_</th><td>4 <span class="an">&#9875;&#xFE0E;</span> 2</td><td><span class="an">&#9875;&#xFE0E;</span> 5 4</td><td>4 5 3</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>6 5 3</td><td>2 5 6</td><td>6 5 3</td><td>6 5 <span class="an">&#9875;&#xFE0E;</span></td><td>6 3 5</td><td>5 6 5</td></tr>
+<tr><th scope="row" class="stamp">85_</th><td>2 4 4</td><td>4 2 3</td><td><span class="an">&#9875;&#xFE0E;</span> 3 5</td><td>4 3 5</td><td>6 2 <span class="an">&#9875;&#xFE0E;</span></td><td>5 2 2</td><td>4 3 2</td><td><span class="an">&#9875;&#xFE0E;</span> 6 <span class="an">&#9875;&#xFE0E;</span></td><td>2 4 <span class="an">&#9875;&#xFE0E;</span></td><td>2 5 2</td></tr>
+<tr><th scope="row" class="stamp">86_</th><td>2 6 6</td><td><span class="an">&#9875;&#xFE0E;</span> 5 5</td><td>2 6 2</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 5 3</td><td>2 2 3</td><td>5 5 2</td><td>4 5 6</td><td>2 2 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">87_</th><td>5 3 4</td><td>4 4 <span class="an">&#9875;&#xFE0E;</span></td><td>4 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>4 4 2</td><td>4 3 4</td><td>3 3 3</td><td>4 6 2</td><td>6 2 6</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">88_</th><td>4 6 3</td><td>4 4 5</td><td>3 3 2</td><td class="dash">&mdash;</td><td>3 6 4</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 4 5</td><td>4 5 6</td><td>5 3 4</td><td>4 2 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">89_</th><td>5 4 4</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 5</td><td>4 5 3</td><td>4 4 2</td><td>2 3 5</td><td>6 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>2 2 4</td><td>3 2 6</td><td>6 4 3</td><td><span class="an">&#9875;&#xFE0E;</span> 3 6</td></tr>
+</tbody></table>
+</div>
+<div class="block" id="b9">
+<h3>900&ndash;999 <a class="up" href="#book">all hundreds</a></h3>
+<table class="chart grid cup"><caption>Stamps 900 to 999</caption><thead><tr><th scope="col">stamp</th><th scope="col">_0</th><th scope="col">_1</th><th scope="col">_2</th><th scope="col">_3</th><th scope="col">_4</th><th scope="col">_5</th><th scope="col">_6</th><th scope="col">_7</th><th scope="col">_8</th><th scope="col">_9</th></tr></thead><tbody>
+<tr><th scope="row" class="stamp">90_</th><td>6 <span class="an">&#9875;&#xFE0E;</span> 2</td><td>3 2 6</td><td>6 3 6</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 4</td><td>6 5 6</td><td>6 3 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 2 2</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 5</td><td>5 4 6</td><td>2 2 6</td></tr>
+<tr><th scope="row" class="stamp">91_</th><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>4 2 3</td><td>2 <span class="an">&#9875;&#xFE0E;</span> 6</td><td class="dash">&mdash;</td><td>6 3 6</td><td>6 5 5</td><td>5 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>6 <span class="an">&#9875;&#xFE0E;</span> 6</td><td>5 6 4</td></tr>
+<tr><th scope="row" class="stamp">92_</th><td>3 <span class="an">&#9875;&#xFE0E;</span> 3</td><td><span class="an">&#9875;&#xFE0E;</span> 2 5</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td>2 6 5</td><td>4 3 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 2 <span class="an">&#9875;&#xFE0E;</span></td><td>6 2 5</td><td>6 5 2</td><td>2 4 5</td></tr>
+<tr><th scope="row" class="stamp">93_</th><td class="dash">&mdash;</td><td>6 2 3</td><td>3 4 5</td><td>6 6 6</td><td>3 3 3</td><td class="dash">&mdash;</td><td>4 2 2</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 3</td><td>6 2 <span class="an">&#9875;&#xFE0E;</span></td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">94_</th><td>3 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>6 <span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span></td><td>4 3 5</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> 5 3</td><td>5 4 6</td><td>3 2 5</td><td>3 <span class="an">&#9875;&#xFE0E;</span> 3</td><td class="dash">&mdash;</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 5</td></tr>
+<tr><th scope="row" class="stamp">95_</th><td>6 6 <span class="an">&#9875;&#xFE0E;</span></td><td>5 5 2</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 3</td><td class="dash">&mdash;</td><td>3 3 5</td><td>6 4 5</td><td>3 4 5</td><td>4 3 <span class="an">&#9875;&#xFE0E;</span></td><td>3 6 3</td><td>4 5 <span class="an">&#9875;&#xFE0E;</span></td></tr>
+<tr><th scope="row" class="stamp">96_</th><td>3 4 3</td><td>5 2 6</td><td>2 4 3</td><td>2 5 3</td><td><span class="an">&#9875;&#xFE0E;</span> 2 4</td><td>4 6 4</td><td>3 4 2</td><td><span class="an">&#9875;&#xFE0E;</span> 3 3</td><td><span class="an">&#9875;&#xFE0E;</span> 5 4</td><td class="dash">&mdash;</td></tr>
+<tr><th scope="row" class="stamp">97_</th><td>6 6 2</td><td><span class="an">&#9875;&#xFE0E;</span> 4 3</td><td>3 3 3</td><td>3 6 3</td><td>3 3 3</td><td><span class="an">&#9875;&#xFE0E;</span> 3 4</td><td><span class="an">&#9875;&#xFE0E;</span> 2 6</td><td>2 3 6</td><td>2 2 5</td><td>4 2 2</td></tr>
+<tr><th scope="row" class="stamp">98_</th><td>2 3 6</td><td>3 3 5</td><td><span class="an">&#9875;&#xFE0E;</span> 5 2</td><td>5 5 <span class="an">&#9875;&#xFE0E;</span></td><td>5 2 <span class="an">&#9875;&#xFE0E;</span></td><td>6 3 4</td><td>6 2 <span class="an">&#9875;&#xFE0E;</span></td><td>4 4 3</td><td><span class="an">&#9875;&#xFE0E;</span> 4 <span class="an">&#9875;&#xFE0E;</span></td><td><span class="an">&#9875;&#xFE0E;</span> 6 4</td></tr>
+<tr><th scope="row" class="stamp">99_</th><td class="dash">&mdash;</td><td>6 5 5</td><td>5 2 6</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 4</td><td>4 <span class="an">&#9875;&#xFE0E;</span> 2</td><td><span class="an">&#9875;&#xFE0E;</span> 2 2</td><td><span class="an">&#9875;&#xFE0E;</span> <span class="an">&#9875;&#xFE0E;</span> 6</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td><td class="dash">&mdash;</td></tr>
+</tbody></table>
+</div>
+    <p class="small">1,000 cells: 864 hold dice, 136 are dashes. Each of the 216 rolls is in exactly four cells, so every die is fair. The cells are a fixed shuffle with no rule behind them, so a stamp means nothing until you open the book at its row.</p>
+  </section>
+
+  <p class="backlink"><a href="../games/">&larr; All the games at the Snug</a></p>
+
+  <footer>
+    <div class="crest">BOOKS ABOUT BOOKS HAVE INFORMATION</div>
+    The Snug Harbour &middot; the Doubled Coast &middot; every night the tide is in<br>
+    One book, two doors: the same tables for the ones who read and the ones who look.
+  </footer>
+</div>
+</body>
+</html>

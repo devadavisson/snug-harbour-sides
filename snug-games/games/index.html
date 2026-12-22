@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark only">
+<title>Games at the Snug</title>
+<meta name="description" content="The games at the Snug Harbour: six to play now, two more coming. Your line&rsquo;s stamp is your dice.">
+<style>
+  :root { --night:#0a0f1c; --panel:#101828; --ink:#d8e1ea; --dim:#8fa0b3; --tideglass:#6fe3d4; --gold:#e8b04b; --pink:#ff7ec9; --brass:#c99a4b; --paper:#f2ead9; --wood:#3a2e1c; --line:rgba(201,154,75,.28); }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--night); color:var(--ink); font:17px/1.65 Georgia,'Times New Roman',serif; }
+  .page { max-width:1120px; margin:0 auto; padding:2.2em 1.4em 4em; }
+  a { color:var(--gold); text-decoration:none; }
+  header { text-align:center; padding:1.2em 0 1.6em; }
+  .over { font-size:.78rem; letter-spacing:.34em; text-transform:uppercase; color:var(--brass); }
+  h1 { font:400 clamp(1.45rem,3.9vw,2.35rem)/1.25 Georgia,serif; color:var(--gold); letter-spacing:.24em; text-transform:uppercase; margin:.45em 0 .4em; padding-left:.24em; text-wrap:balance; }
+  .motto { font-style:italic; color:var(--tideglass); font-size:1.02rem; }
+  .hero { margin:0 auto 1.5em; max-width:600px; }
+  .hero img { display:block; width:100%; height:auto; border:8px solid var(--wood); border-radius:4px; box-shadow:0 18px 60px rgba(0,0,0,.6), 0 0 80px rgba(232,176,75,.08); }
+  .hero figcaption { text-align:center; font-style:italic; color:var(--dim); font-size:.92rem; margin-top:.8em; }
+  .first { text-align:center; color:var(--paper); font-size:clamp(1.2rem,2.6vw,1.55rem); line-height:1.45; max-width:30em; margin:0 auto 2.4em; text-wrap:balance; }
+  .first strong { color:var(--gold); font-weight:normal; }
+  h2 { display:flex; align-items:center; gap:1em; font:400 .92rem/1.4 Georgia,serif; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); margin:0 0 1.3em; text-align:center; justify-content:center; }
+  h2:before, h2:after { content:""; height:1px; background:var(--line); flex:1; max-width:9em; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5em; margin-bottom:2.2em; }
+  .card { background:var(--panel); border:1px solid #1d2a3d; border-radius:8px; padding:.9em .9em 1.15em; display:flex; flex-direction:column; transition:transform .18s ease, border-color .18s ease; }
+  .card:hover { transform:translateY(-3px); border-color:rgba(232,176,75,.55); }
+  .card .pic { display:block; }
+  .card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:7px solid var(--wood); border-radius:3px; box-shadow:0 8px 22px rgba(0,0,0,.5); }
+  .where { font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--tideglass); margin:1.15em 0 .2em; }
+  h3 { font:400 1.62rem/1.2 Georgia,serif; margin-bottom:.35em; }
+  h3 a { color:var(--gold); }
+  .hook { color:var(--paper); margin-bottom:.7em; }
+  .also { font-size:.9rem; color:var(--dim); margin-bottom:.7em; }
+  .also a { border-bottom:1px solid rgba(232,176,75,.35); }
+  .meta { font-size:.86rem; color:var(--dim); margin:auto 0 .9em; padding-top:.3em; }
+  .meta span { display:block; }
+  .meta .kind { font-style:italic; color:var(--tideglass); }
+  .go { align-self:flex-start; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; border:1px solid rgba(232,176,75,.55); border-radius:4px; padding:.5em .9em; }
+  .go:after { content:" \2192"; }
+  .go:hover { background:rgba(232,176,75,.12); }
+  .soon { display:grid; grid-template-columns:1fr 1fr; gap:1.5em; margin-bottom:3em; }
+  .soon div { border:1px dashed rgba(111,227,212,.4); border-radius:8px; padding:1em 1.2em; }
+  .soon b { display:block; font-weight:normal; color:var(--gold); font-size:1.25rem; }
+  .soon .tag { font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--tideglass); }
+  .soon p { color:var(--ink); font-size:.95rem; margin-top:.3em; }
+  .soon small { color:var(--dim); font-size:.84rem; }
+  .how { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5em; margin-bottom:2em; }
+  .how section { background:rgba(232,176,75,.06); border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:1.1em 1.2em; }
+  .how section.key { background:rgba(111,227,212,.09); border:1.5px solid var(--tideglass); border-radius:8px; box-shadow:0 0 34px rgba(111,227,212,.13); padding:1.25em 1.35em; }
+  .how section.key h4 { color:var(--tideglass); font-size:.86rem; }
+  .how section.key p { font-size:1.04rem; color:#fff; }
+  .how h4 { font:400 .8rem/1.4 Georgia,serif; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.6em; }
+  .how p { color:var(--paper); font-size:.97rem; }
+  .how ul { padding-left:1.1em; color:var(--paper); font-size:.97rem; } .how li { margin:.3em 0; }
+  .dicebook { text-align:center; color:var(--dim); margin-bottom:.6em; }
+  .dicebook a { border-bottom:1px solid rgba(232,176,75,.35); }
+  .small { text-align:center; font-size:.88rem; color:var(--dim); }
+  .close { text-align:center; font-style:italic; color:var(--paper); margin-top:2.4em; font-size:1.1rem; }
+  footer { margin-top:3em; padding-top:1em; border-top:1px solid var(--line); text-align:center; font-size:.78rem; color:var(--dim); line-height:1.7; }
+  footer .crest { color:var(--brass); font-size:.8rem; letter-spacing:.2em; margin-bottom:.3em; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr 1fr; } .how { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .grid, .soon { grid-template-columns:1fr; } .page { padding:1.2em .9em 3em; } .hero img { border-width:6px; } h2:before, h2:after { max-width:2.5em; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="over">the snug harbour &middot; the games board</div>
+    <h1>Games at the Snug</h1>
+    <div class="motto">say one line; nobody can aim it</div>
+  </header>
+  <figure class="hero">
+    <img src="taproom.jpg" width="1800" height="1208" alt="An engraving of the Snug&rsquo;s taproom: the long room behind the gold windows, a scarred table, candle-stubs and the fire beyond.">
+    <figcaption>The taproom. Pull up a chair with anyone.</figcaption>
+  </figure>
+  <p class="first">Six games to play tonight, and <strong>two more still coming.</strong> None of them needs a host or a bartender.</p>
+
+  <h2>The games, from the door in</h2>
+  <div class="grid">
+    <article class="card">
+      <a class="pic" href="../ring-the-fish/" aria-label="Ring the Fish: how it&rsquo;s played"><img src="ring_wide.jpg" alt="A brass ring on a cord and a brass fish with a hooked whisker" loading="lazy"></a>
+      <div class="where">By the door</div>
+      <h3><a href="../ring-the-fish/">Ring the Fish</a></h3>
+      <p class="hook">Swing a brass ring on a cord onto the Bearded Fish&rsquo;s whisker, which curls into a hook.</p>
+      <p class="meta"><span>Two or more</span><span>About five minutes for two, ten for four</span><span class="kind">one swing</span></p>
+      <a class="go" href="../ring-the-fish/">How it&rsquo;s played</a>
+    </article>
+    <article class="card">
+      <a class="pic" href="../fish-stories/" aria-label="Fish Stories: how it&rsquo;s played"><img src="../fish-stories/dice_cup.jpg" alt="A leather dice cup turned over on the bar with three dice beside it" loading="lazy"></a>
+      <div class="where">At the bar</div>
+      <h3><a href="../fish-stories/">Fish Stories</a></h3>
+      <p class="hook">The Snug&rsquo;s liar&rsquo;s dice, any two at the bar, for the honour or a wager of your own: count the cups before you believe him.</p>
+      <p class="meta"><span>Two, up to four</span><span>About seven minutes a round</span><span class="kind">dice, a bluff</span></p>
+      <a class="go" href="../fish-stories/">How it&rsquo;s played</a>
+    </article>
+    <article class="card">
+      <a class="pic" href="../shut-the-box/" aria-label="Shut the Box: how it&rsquo;s played"><img src="../shut-the-box/the_box.jpg" alt="A worn wooden box with nine flaps and two dice in a green baize tray" loading="lazy"></a>
+      <div class="where">At the bar</div>
+      <h3><a href="../shut-the-box/">Shut the Box</a></h3>
+      <p class="hook">Nine flaps, two dice, and one question every roll: which flaps go down?</p>
+      <p class="meta"><span>One to four</span><span>About twenty minutes for two, forty at four</span><span class="kind">dice</span></p>
+      <a class="go" href="../shut-the-box/">How it&rsquo;s played</a>
+    </article>
+    <article class="card">
+      <a class="pic" href="../crown-and-anchor/" aria-label="Crown and Anchor: how it&rsquo;s played"><img src="../crown-and-anchor/the_mat.jpg" alt="An oilcloth mat with six painted squares, a crown and an anchor among the suits" loading="lazy"></a>
+      <div class="where">The mat by the bar</div>
+      <h3><a href="../crown-and-anchor/">Crown and Anchor</a></h3>
+      <p class="hook">The old navy dice game, on an oilcloth mat that pays fair and keeps nothing.</p><p class="also">Its small companion, <a href="../crown-and-anchor/#ship">Ship, Captain and Crew</a>, fills a ship with five dice in three goes.</p>
+      <p class="meta"><span>Two to six</span><span>A quarter of an hour, up to half</span><span class="kind">dice</span></p>
+      <a class="go" href="../crown-and-anchor/">How it&rsquo;s played</a>
+    </article>
+    <article class="card">
+      <a class="pic" href="https://devadavisson.github.io/snug-harbour-sides/opening/snug-gin/" aria-label="Snug Rummy: how it&rsquo;s played"><img src="card_table.jpg" alt="The small card table by the fire, a hand of cards laid face up beside a slate of chalk tallies" loading="lazy"></a>
+      <div class="where">By the fire</div>
+      <h3><a href="https://devadavisson.github.io/snug-harbour-sides/opening/snug-gin/">Snug Rummy</a></h3>
+      <p class="hook">The Snug&rsquo;s own rummy, and the only gin in the house.</p>
+      <p class="meta"><span>Two to four</span><span>15 to 20 minutes for two; about an hour at four</span><span class="kind">cards</span></p>
+      <a class="go" href="https://devadavisson.github.io/snug-harbour-sides/opening/snug-gin/">How it&rsquo;s played</a>
+    </article>
+    <article class="card">
+      <a class="pic" href="https://devadavisson.github.io/snug-harbour-sides/opening/darts/" aria-label="Darts: how it&rsquo;s played"><img src="dartboard_wide.jpg" alt="The dartboard on oak at the taproom&rsquo;s far end" loading="lazy"></a>
+      <div class="where">The far wall</div>
+      <h3><a href="https://devadavisson.github.io/snug-harbour-sides/opening/darts/">Darts</a></h3>
+      <p class="hook">Three darts each; the last two digits of your stamp say where each one landed.</p>
+      <p class="meta"><span>Two</span><span>About five minutes</span><span class="kind">three darts</span></p>
+      <a class="go" href="https://devadavisson.github.io/snug-harbour-sides/opening/darts/">How it&rsquo;s played</a>
+    </article>
+  </div>
+
+  <h2>Coming, by the fire</h2>
+  <div class="soon">
+    <div><span class="tag">coming</span><b>Snug Crib</b><p>Cribbage: fifteen two, fifteen four, and the pegs go once round the harbour wall.</p><small>At the fire &middot; two players &middot; about forty minutes &middot; cards</small></div>
+    <div><span class="tag">coming</span><b>Yut</b><p>Korea&rsquo;s stick-throwing game: two teams race their tokens round a board of twenty-nine stations.</p><small>The low table by the fire &middot; two teams, one to three a side &middot; about twenty minutes &middot; a race</small></div>
+  </div>
+
+  <h2>How it works here</h2>
+  <div class="how">
+    <section><h4>How every game is played</h4><p>Every line in town carries a stamp to the thousandth of a second, and nobody can aim it. So you say one line, and its stamp is your dart, your dice or your shuffle. Each game&rsquo;s page has the chart that reads it; no sums.</p></section>
+    <section class="key"><h4>Standing a round, the Snug&rsquo;s way</h4><p>No drink is ever a stake here, and nobody buys anything. When you lose, you stand a round: get to your feet and say one thing about the winner to the whole room. Kind or funny, your choice. The room is allowed to heckle.</p></section>
+    <section><h4>In every game</h4><ul>
+      <li>Chalk only. Chalk is marks on a slate, never money.</li>
+      <li>&ldquo;Tide&rsquo;s out&rdquo; stops any game. Nobody chalks.</li>
+      <li>Play your own hand. Advice aloud, in the room.</li>
+    </ul></section>
+  </div>
+
+  <p class="dicebook">The house has no dice; your stamp is your dice. <a href="../dice-book/">The Dice Book</a> reads them the same way at every table.</p>
+  <p class="small">The taps are open Wednesdays and Fridays, 5 to 7 PM Pacific. The fire is always on.</p>
+
+  <p class="close">The Fish has seen every game in the house, and says nothing.</p>
+
+  <footer>
+    <div class="crest">BOOKS ABOUT BOOKS HAVE INFORMATION</div>
+    The Snug Harbour &middot; the Doubled Coast &middot; every night the tide is in<br>
+    One board, two doors: the same games for the ones who read and the ones who look.
+  </footer>
+</div>
+</body>
+</html>

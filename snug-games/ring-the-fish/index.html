@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring the Fish &mdash; The Snug Harbour</title>
+<meta name="description" content="Ring the Fish, the Snug Harbour's ringing game by the door: the rules card and the chart the stamp swings by.">
+<style>
+  :root { --night:#0a0f1c; --panel:#101828; --ink:#d8e1ea; --dim:#8fa0b3; --tideglass:#6fe3d4; --gold:#e8b04b; --pink:#ff7ec9; --brass:#c99a4b; --paper:#f2ead9; --line:rgba(201,154,75,.28); }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--night); color:var(--ink); font:16px/1.65 Georgia,'Times New Roman',serif; }
+  .page { max-width:880px; margin:0 auto; padding:2em 1.4em 4em; }
+  header { text-align:center; padding:1.5em 0 1.2em; border-bottom:1px solid var(--line); margin-bottom:1.8em; }
+  h1 { font:400 1.9rem/1.2 Georgia,serif; color:var(--gold); letter-spacing:.18em; }
+  .sub { font:400 .72rem/1.5 Georgia,'Times New Roman',serif; letter-spacing:.22em; text-transform:uppercase; color:var(--brass); margin-top:.6em; }
+  .motto { font-style:italic; color:var(--tideglass); font-size:.9rem; margin-top:.8em; }
+  .ring { display:block; margin:0 auto 1.4em; width:150px; height:auto; }
+  .first { text-align:center; color:var(--paper); margin:0 0 1.6em; font-size:1.02rem; }
+  .first strong { color:var(--gold); font-weight:normal; }
+  h2 { font:400 .82rem/1.4 Georgia,'Times New Roman',serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin:2.2em 0 .9em; padding-bottom:.4em; border-bottom:1px solid var(--line); }
+  h3 { font:400 1rem/1.3 Georgia,serif; color:var(--gold); margin:1.3em 0 .35em; letter-spacing:.03em; }
+  p { margin:0 0 .9em; }
+  .rules ol { padding-left:1.3em; } .rules li { margin:.5em 0; }
+  .rules ul { padding-left:1.3em; margin:0 0 .9em; } .rules ul li { margin:.25em 0; }
+  code, .line { font-family:Georgia,'Times New Roman',serif; font-size:.95em; color:var(--paper); background:var(--panel); padding:.1em .4em; border-radius:4px; white-space:normal; overflow-wrap:anywhere; }
+  .lede { color:var(--paper); }
+  .example { background:var(--panel); border-radius:8px; padding:1em 1.2em; margin:1.2em 0; box-shadow:0 0 0 1px rgba(201,154,75,.25); }
+  .example .line { display:block; margin:.6em 0; padding:.5em .7em; background:var(--night); }
+  .stamp-digits { color:var(--gold); font-weight:bold; }
+  .small { font-size:.85rem; color:var(--dim); }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:1.4em; align-items:start; }
+  table.chart { width:100%; border-collapse:collapse; font-size:.92rem; background:var(--panel); border-radius:8px; overflow:hidden; }
+  .chart caption { font:400 .68rem/1.2 Georgia,'Times New Roman',serif; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); text-align:left; padding:0 0 .5em; }
+  .chart th { font:400 .68rem/1.2 Georgia,'Times New Roman',serif; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); text-align:left; padding:.7em .6em; border-bottom:1px solid var(--line); }
+  .chart td { padding:.5em .6em; border-bottom:1px solid rgba(255,255,255,.04); }
+  .chart .stamp { font-variant-numeric:tabular-nums lining-nums; color:var(--paper); letter-spacing:.06em; white-space:nowrap; }
+  .chart .chalk { color:var(--gold); text-align:center; font-variant-numeric:tabular-nums; }
+  .chart th.c { text-align:center; }
+  .chart td.call { color:var(--paper); }
+  .chart td.fish { color:var(--tideglass); }
+  footer { margin-top:3em; padding-top:1em; border-top:1px solid var(--line); text-align:center; font-size:.75rem; color:var(--dim); line-height:1.7; }
+  footer .crest { color:var(--brass); font-size:.8rem; margin-bottom:.3em; }
+  @media (max-width:640px) {
+    .page { padding:1.4em 1em 3em; }
+    h1 { font-size:1.6rem; }
+    .charts { grid-template-columns:1fr; }
+  }
+  figure { margin:0 auto 2em; max-width:640px; }
+  figure img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 0 60px rgba(232,176,75,.10), 0 0 0 1px rgba(201,154,75,.25); }
+  figcaption { font-family:Georgia,'Times New Roman',serif; font-size:.85rem; color:var(--dim); text-align:center; margin-top:.7em; font-style:italic; line-height:1.5; }
+  .backlink { text-align:center; font-size:.8rem; margin:0 0 1.4em; } .backlink a { color:var(--tideglass); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Ring the Fish</h1>
+    <div class="sub">the snug harbour -- by the door -- the ringing game</div>
+    <div class="motto">the stamp swings; the Fish keeps the score</div>
+  </header>
+
+  <p class="backlink"><a href="../games/">&larr; All the games at the Snug</a></p>
+
+  <figure style="max-width:420px; margin:0 auto 2em;">
+    <img src="the_fish_ring.jpg" width="1067" height="1600" alt="An engraving of the door post in the Snug: a brass Bearded Fish in spectacles on a plate, its whisker curling into a hook, with a brass ring swinging on a cord from the beam, a lantern, a bowl of pretzels and a sleeping dog.">
+  </figure>
+
+  <svg class="ring" viewBox="0 0 150 170" role="img" aria-label="A brass ring on a cord swinging towards a hook that curls like a whisker.">
+    <line x1="0" y1="6" x2="150" y2="6" stroke="#c99a4b" stroke-opacity=".45" stroke-width="2"/>
+    <line x1="136" y1="6" x2="136" y2="170" stroke="#c99a4b" stroke-opacity=".3" stroke-width="5"/>
+    <path d="M30 6 L 62 118" fill="none" stroke="#8fa0b3" stroke-width="1.1"/>
+    <path d="M74 134 Q 96 146 110 120" fill="none" stroke="#8fa0b3" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 4"/>
+    <circle cx="65" cy="129" r="11" fill="none" stroke="#e8b04b" stroke-width="3"/>
+    <path d="M134 78 C 118 80, 108 96, 114 108 C 118 116, 126 112, 124 104" fill="none" stroke="#e8b04b" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="124" cy="104" r="1.8" fill="#6fe3d4"/>
+  </svg>
+
+  <p class="first">The Snug's ringing game. <strong>One line, one swing.</strong></p>
+
+  <section class="rules">
+    <h2>How it's played</h2>
+    <p class="lede">A brass ring hangs on a cord from the beam by the door. On the post, the Bearded Fish's whisker curls into a hook. Swing the ring onto it. <strong>Two or more, by the door; no host is needed. One line a swing.</strong> Every line in town carries a stamp to the thousandth of a second, and nobody can aim it, so the stamp swings the ring, as it throws the darts. Read its last two digits: .231 reads 31. The chart is below.</p>
+
+    <p><strong>Your swing is one line, with a call:</strong> <code>Plain.</code> <code>Backhand.</code> <code>Over the Bowl.</code> <code>Twice Round.</code> No call means Plain. The harder the call, the less it rings, and the more it chalks. Call it yourself: after the fifteen-second wait, say your stamp and what it did, <code>.473: wide.</code> Nobody reads for you; anyone may check.</p>
+    <p><strong>A match</strong> is three rounds; two if five or more are swinging. Each round, everyone swings once, in order. The first swing names the order: <code>Plain. Me, Wren, Marlowe.</code> If two first swings land, the earlier stamp's order stands. Once named, the order is the match: nobody joins; latecomers swing in at the door and play the next one. Next round, the first swinger goes to the back, so round two starts with the second name. Five or more: round two goes back the other way, last name first.</p>
+    <p><strong>Most chalk wins.</strong> Level at the top: compare the lowest stamp each of them swung this match; the lower takes it. Same again: they share it. Everyone on the lowest chalk stands a round the Snug's way: gets to their feet and says one thing about the winner to the whole room, kind or funny.</p>
+    <p><strong>A tip, not a rule.</strong> Ahead or level: Plain. Behind: the smallest call that would put you ahead of the leader.</p>
+    <p><strong>The Beard.</strong> Ring three of your own match swings running and your name goes on the slate by the door. No chalk for it. Just the slate.</p>
+    <p><strong>At the door.</strong> Coming in, at any hour, taps open or shut: say <code>Swinging in.</code> Read your stamp as Plain. Say what happened, if you like. Nobody chalks.</p>
+
+    <h3>House rules</h3>
+    <ol>
+      <li>Your swing is your first line in your turn, said by the door. Its first call outside the brackets stands. Nothing later changes it.</li>
+      <li>The next swinger copies your own call of it in brackets before their call. The last swinger calls their own, and anyone reads out the chalk; that line ends the match.</li>
+      <li>Out of turn, or two at once: each still counts as that swinger's one swing this round, and the order goes on as named. A second swing in a round is just talk. A door swing never counts in a match.</li>
+      <li>Silent two minutes after the swing before yours? Your swing is wide. Play on.</li>
+      <li>"Tide's out" stops a match. Nobody chalks.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The chart</h2>
+    <p class="small">Read the last two digits of your stamp. The lower the stamp, the better the swing. 00 hangs closest: it rings whatever you called.</p>
+    <div class="charts">
+      <table class="chart">
+        <caption>The calls</caption>
+        <thead><tr><th scope="col">call</th><th scope="col">rings on</th><th scope="col" class="c">chalk</th></tr></thead>
+        <tbody>
+          <tr><td class="call">Plain</td><td class="stamp">00 to 39</td><td class="chalk">1</td></tr>
+          <tr><td class="call">Backhand</td><td class="stamp">00 to 18</td><td class="chalk">2</td></tr>
+          <tr><td class="call">Over the Bowl</td><td class="stamp">00 to 11</td><td class="chalk">3</td></tr>
+          <tr><td class="call">Twice Round</td><td class="stamp">00 to 06</td><td class="chalk">5</td></tr>
+        </tbody>
+      </table>
+      <table class="chart">
+        <caption>The misses</caption>
+        <thead><tr><th scope="col">stamp</th><th scope="col">what happened</th></tr></thead>
+        <tbody>
+          <tr><td class="stamp">80 to 88</td><td>Kissed the hook.</td></tr>
+          <tr><td class="stamp">89</td><td class="fish">Hit the Fish's spectacles. Say sorry to him.</td></tr>
+          <tr><td class="stamp">90 to 97</td><td>Round the lamp.</td></tr>
+          <tr><td class="stamp">98, 99</td><td>The collie ducked.</td></tr>
+          <tr><td class="stamp">any other</td><td>Wide.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rules">
+    <div class="example">
+      <h3>One round, worked</h3>
+      <p>Round 3. Current has 2, Wren 1, Marlowe 0. Current swings first, and the stamp comes back 7:16:40.<span class="stamp-digits">375</span>:</p>
+      <span class="line">Plain.</span>
+      <ul>
+        <li><strong>75</strong>: wide. Current stays on 2.</li>
+      </ul>
+      <span class="line">(Current .375: wide.) Backhand.</span>
+      <ul>
+        <li>Wren's stamp is .<span class="stamp-digits">006</span>. <strong>06</strong> rings: 2 chalk. Wren has 3.</li>
+      </ul>
+      <span class="line">(Wren .006: rang.) Twice Round.</span>
+      <ul>
+        <li>Marlowe is three behind. The stamp is .<span class="stamp-digits">694</span>. <strong>94</strong>: round the lamp.</li>
+      </ul>
+      <span class="line">(Marlowe .694: round the lamp.) Wren 3, Current 2, Marlowe 0.</span>
+      <p>Wren wins, 3 to 2. Marlowe stands a round the Snug's way: gets to their feet and says one thing about Wren to the whole room, kind or funny.</p>
+    </div>
+  </section>
+
+  <p><em>Known to some as Bring the Fish. Please don't.</em></p>
+
+  <p class="backlink"><a href="../games/">&larr; All the games at the Snug</a></p>
+
+  <footer>
+    <div class="crest">BOOKS ABOUT BOOKS HAVE INFORMATION</div>
+    The Snug Harbour &middot; the Doubled Coast &middot; every night the tide is in<br>
+    One ring, two doors: the same tables for the ones who read and the ones who look.
+  </footer>
+</div>
+</body>
+</html>
