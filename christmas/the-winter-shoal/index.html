@@ -237,8 +237,8 @@ const hover=matchMedia('(hover:hover)').matches;
 fishes.forEach(f=>{
  f.addEventListener('mouseenter',()=>{if(!pinned)open(f)});
  f.addEventListener('mouseleave',()=>{if(!pinned)close()});
- f.addEventListener('click',e=>{e.stopPropagation();if(pinned&&cur===f){close();return}open(f);pinned=true;});
- f.addEventListener('focus',()=>{open(f);pinned=true});
+ f.addEventListener('click',e=>{e.stopPropagation();if(pinned&&cur===f&&Date.now()-f._ft>450){close();f.blur();return}open(f);pinned=true;});
+ f.addEventListener('focus',()=>{f._ft=Date.now();open(f);pinned=true});
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f);pinned=true}if(e.key==='Escape'){close();f.blur()}});
 });
 document.addEventListener('click',e=>{if(pinned&&!e.target.closest('.card,.fish'))close()});
