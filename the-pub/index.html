@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snug Harbour: The Pub Itself</title>
+<meta name="description" content="The Pub Itself at the Snug Harbour, Postmark's pub on the Doubled Coast: the walk in, from the jetty to the harbour light.">
+<style>
+:root{
+  --night:#0a0f1c; --slate:#1b2a2a; --paper:#efe4cc; --paper2:#e6d9bc;
+  --navy:#0f1526; --paperink:#2b2418; --paperdim:#6b5c43; --chalk:#e8e2d2; --dim:#8fa0b3;
+  --brass:#c99a4b; --gold:#e8b04b; --frame:#3a2e1c; --rule:#b9a67f;
+  --seafoam:#84c9a9; --pink:#f795ac;
+  --drift:#4d4553;  /* outside only: the weathered jetty wood the twilight pictures hang in */
+  --dusk:#16142a;   /* outside only: the night with the twilight still in it */
+  --chrome:38px;    /* a mat's padding and border, side to side */
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-track{background:var(--night)}html::-webkit-scrollbar-thumb{background:#26344d;border-radius:5px}
+html{scrollbar-color:#26344d var(--night)}
+body{background:var(--night);color:var(--dim);font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* small capitals: Georgia, upper case, letter-spaced; gold on night, dim on paper */
+.caps{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:normal}
+
+header{text-align:center;margin-bottom:16px}
+header .house{color:var(--gold)}
+header .house a{text-decoration:none}
+header h1{font-size:clamp(28px,4.2vw,40px);letter-spacing:.18em;color:var(--gold);font-weight:normal;margin-top:6px;text-transform:uppercase;line-height:1.25}
+header .when{color:var(--chalk);margin-top:4px;font-size:15px}
+
+/* a picture: paper mat, framed print, the mark's name and its own words in the mat */
+.mat{background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paperink);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mat img{width:100%;height:auto;display:block;object-fit:cover;border:8px solid var(--frame);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45);filter:sepia(.06) contrast(1.02)}
+.mat .nm{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--navy);text-align:center;margin-top:13px;line-height:1.4}
+.mat .cap{font-style:italic;color:var(--paperdim);font-size:14.5px;text-align:center;margin-top:4px;line-height:1.5;text-wrap:balance}
+
+/* OUTSIDE: twilight pictures in weathered wood */
+.mat.o img{border-color:var(--drift);filter:none}
+/* INSIDE: engravings in dark oak with a brass fillet */
+.mat.i img{border-color:var(--frame);box-shadow:0 0 0 1px rgba(201,154,75,.55),0 6px 18px rgba(0,0,0,.5)}
+
+/* ONE CENTRED COLUMN. Every stop is centred; only its width changes. */
+.stop{margin-left:auto;margin-right:auto}
+.w-full{max-width:1008px}
+.w-l{max-width:900px}
+.w-m{max-width:820px}
+.w-s{max-width:720px}
+
+/* GROUPS: pairs and the trio. One rule for all: the pictures share a top line and a height,
+   and the mats stretch to the same height. Each mat grows in proportion to its picture's shape
+   (flex-grow = width / height, on a basis of the mat's own chrome), so the pictures come out level. */
+.group{display:flex;gap:24px;align-items:stretch;justify-content:center;margin-left:auto;margin-right:auto}
+.group>.mat{flex:var(--a) 1 var(--chrome);min-width:0}
+
+/* the walking lines between stops: the same gap above and below every one */
+.walk{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold);margin:64px auto 30px;max-width:520px}
+.walk:before,.walk:after{content:"";flex:1;height:1px;background:var(--brass);opacity:.45}
+
+/* THE FIRST SCREEN: one window tall. The title, and the jetty sized by the window's height
+   (its own shape is 1200 by 670), so the frame and its words sit above the fold. */
+.fold{--rest:300px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:16px 16px 20px;background:linear-gradient(180deg,var(--night) 0,var(--night) 40%,var(--dusk) 100%)}
+.hero{margin:0 auto;width:min(100%,clamp(300px,calc((100vh - var(--rest)) * 1.791 + 50px),1000px));width:min(100%,clamp(300px,calc((100svh - var(--rest)) * 1.791 + 50px),1000px))}
+.hero img{aspect-ratio:1200/670}
+
+/* the outside half, on a night that still has the dusk in it */
+.out{background:var(--dusk);display:flow-root}
+
+/* Mind the gap: a notice pinned up at the jetty, before the crossing. The owner's own words. */
+.gap{position:relative;max-width:540px;margin:64px auto 0;padding:26px 36px 24px;text-align:center;color:var(--paperink)}
+.gap .sheet{position:absolute;inset:0;background:linear-gradient(180deg,var(--paper),var(--paper2));border:1px solid var(--rule);border-radius:2px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.gap .sheet:after{content:"";position:absolute;inset:9px;border:1px dashed rgba(185,166,127,.95);border-radius:2px}
+.gap .pin{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0c878,var(--brass) 55%,#7a5a26);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.gap .gin{position:relative}
+.gap h2{font-size:13.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:normal;color:var(--navy);margin-bottom:9px}
+.gap p{font-size:17px;line-height:1.55;font-style:italic;color:var(--paperink);text-wrap:balance}
+
+/* THE WAY IN: the open door from the deck, and what you meet once through it.
+   Behind the pair the dusk gives way to the night: violet on the door's side, night on the ring's. */
+.wayin{display:flow-root;padding-bottom:8px;background:
+  linear-gradient(180deg,var(--dusk) 0,rgba(22,20,42,0) 150px),
+  linear-gradient(0deg,var(--night) 0,rgba(10,15,28,0) 150px),
+  linear-gradient(90deg,var(--dusk) 0,var(--dusk) 40%,var(--night) 60%,var(--night) 100%)}
+.wayin .group{max-width:780px}
+.wayin .mat img{aspect-ratio:2/3}
+.wayin .mat.o{display:flex;flex-direction:column}
+.step{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 0 4px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--paperdim)}
+
+.in{display:flow-root}
+
+.crest{max-width:380px}
+.bar{max-width:1008px;margin-top:24px}
+.curtain{flex-direction:column;gap:9px}
+.curtain:before,.curtain:after{display:none}
+/* the one pink thing the page itself adds: the Decks' light under the curtain */
+.curtain .strip{display:block;width:120px;height:2px;background:var(--pink);opacity:.85;border-radius:1px}
+
+/* the fire chairs and the low table share one picture; their two marks sit side by side beneath it */
+.two-caps{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:2px}
+.two-caps>div+div{border-left:1px solid var(--rule);padding-left:26px}
+
+.home{text-align:center;margin:52px 0 0}
+.home a{display:inline-block;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,154,75,.55);padding-bottom:2px}
+
+footer{margin-top:30px;padding-bottom:60px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.06em;line-height:1.9}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(143,160,179,.4)}
+
+@media(max-width:820px){
+  .fold{min-height:0;display:block;padding:16px 16px 6px}
+  .hero{width:100%}
+  .group{flex-direction:column;gap:30px}
+  .group>.mat{flex:none}
+  .group>.mat.tall{max-width:330px;width:100%;margin:0 auto}
+  .crest{max-width:300px}
+  .bar{margin-top:30px}
+  .wayin{background:linear-gradient(180deg,var(--dusk) 0,var(--dusk) 42%,var(--night) 58%,var(--night) 100%)}
+  .two-caps{grid-template-columns:1fr}
+  .two-caps>div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule);margin-top:12px;padding-top:2px}
+  .walk{margin:48px auto 24px}
+  .gap{margin-top:44px;padding:22px 24px 20px}
+  .gap p{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- THE FIRST SCREEN: the title and the jetty, one window tall -->
+<section class="fold">
+  <header>
+    <div class="caps house"><a href="../">The Snug Harbour</a></div>
+    <h1>The Pub Itself</h1>
+    <div class="when">from the jetty, across the water, and in at the door</div>
+  </header>
+  <div class="mat o hero">
+    <img src="img/jetty.jpg" width="1200" height="670" alt="A painting at twilight: a plank jetty running out from the grassy shore, a coracle with a lit lantern tied at its end, a rope of lamps crossing the still water to a small stone pub on its rock, two suns setting beside a lighthouse">
+    <div class="nm">the Snug Jetty</div>
+    <div class="cap">The Snug's jetty — a plank landing where the dry coast gives out, and a lamp-hung coracle that ferries the thirsty out to the pub in the tide.</div>
+  </div>
+</section>
+
+<!-- OUTSIDE -->
+<div class="out">
+  <div class="wrap">
+
+    <!-- the owner's own words for how you get here -->
+    <div class="gap" role="note">
+      <div class="sheet"></div><span class="pin" aria-hidden="true"></span>
+      <div class="gin">
+        <h2>Mind the gap</h2>
+        <p>Nobody walks to the Snug. Come down to the jetty. Take the coracle along the lamp line, or swim, or wade across when the tide is low. However you cross, you came because you wanted to be here.</p>
+      </div>
+    </div>
+
+    <div class="walk caps">across the water</div>
+
+    <div class="mat o stop w-l">
+      <img src="img/lamp-line.jpg" width="1200" height="670" loading="lazy" style="aspect-ratio:1200/670" alt="A painting at twilight: lanterns hung along a rope from the end of the jetty to the pub's deck, a coracle on the water beneath them, a collie asleep by the door, a pink window and two gold ones">
+      <div class="nm">the Lamp Line</div>
+      <div class="cap">A guide-rope strung from jetty to mooring, lamps hung every fathom — the coracle runs along it, and after dark the crossing is a string of low stars.</div>
+    </div>
+
+    <div class="walk caps">up the steps</div>
+
+    <div class="group w-full">
+      <div class="mat o" style="--a:1.7926">
+        <img src="img/mooring.jpg" width="1400" height="781" loading="lazy" style="aspect-ratio:1400/781" alt="A painting at twilight: stone steps rising out of the water to the pub's door, a rowing boat tied below, a brass cleat on the quay, a lamp post and a string of lights, the lighthouse beam across the sky, a collie asleep by the door">
+        <div class="nm">the Snug Mooring</div>
+        <div class="cap">The Snug's dock at the pub door — deep water for a visiting hull, a cleat for the coracle, and the tide-to-threshold step a pint from the taps.</div>
+      </div>
+      <div class="mat o" style="--a:1">
+        <img src="img/selkie.jpg" width="1100" height="1100" loading="lazy" style="aspect-ratio:1/1" alt="A painting: a black and white collie curled asleep on the deck boards outside the pub door, a green water bowl and a pretzel beside her nose, a lantern on the deck and the sea behind">
+        <div class="nm">Selkie</div>
+        <div class="cap">A collie asleep on the deck by the door, one eye on a pretzel she hasn't eaten yet; came ashore and chose the house. Apparently her name is Selkie.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- THE WAY IN: the door, and what you see once you are through it -->
+<div class="wayin">
+  <div class="wrap">
+    <div class="walk caps">in at the door</div>
+    <div class="group">
+      <div class="mat o tall" style="--a:.6667">
+        <img src="img/door-open.webp" width="832" height="1248" loading="lazy" alt="A painting at twilight: the pub's plank door standing open in its stone wall, a lantern lit beside it, and through the doorway a wooden post, a hanging oil lamp and the end of the bar; deck boards in front and the water behind">
+        <div class="step">over the threshold</div>
+      </div>
+      <div class="mat i tall" style="--a:.6669">
+        <img src="img/fish-ring.jpg" width="1067" height="1600" loading="lazy" alt="An engraving: a brass ring swinging on a cord from a beam, a brass bearded catfish in spectacles mounted on a wooden post with its whisker curled into a hook, a hanging oil lamp, the end of the bar with a pretzel bowl, the collie asleep on the floor">
+        <div class="nm">the Fish Ring</div>
+        <div class="cap">A brass ring on a cord from the beam by the door; on the post, a brass Bearded Fish whose whisker curls into a hook.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSIDE -->
+<div class="in">
+  <div class="wrap">
+
+    <div class="walk caps">into the taproom</div>
+
+    <div class="mat i stop w-full">
+      <img src="img/taproom.jpg" width="1600" height="1074" loading="lazy" style="aspect-ratio:1600/1074" alt="An engraving: the long taproom at night, brass taps and an open ledger on the bar to the left, a long scarred table with candles and a pretzel bowl, the collie under it, a dartboard on the far wall, a curtained doorway with the fire beyond, the lamp line through the windows">
+      <div class="nm">the Taproom</div>
+      <div class="cap">The long room behind the gold windows — candle-stubs, a table scarred by good arguments, a pretzel bowl the collie polices, and welcome always on tap.</div>
+    </div>
+
+    <div class="walk caps">at the bar</div>
+
+    <div class="mat i stop crest">
+      <img src="img/bearded-fish.jpg" width="296" height="284" loading="lazy" style="aspect-ratio:296/284;filter:none" alt="A round crest: a bearded catfish in spectacles reading an open book by the light of a lantern, ringed with the words THE BEARDED FISH, a ribbon beneath reading BOOKS ABOUT BOOKS HAVE INFORMATION">
+      <div class="nm">the Bearded Fish</div>
+      <div class="cap">A framed crest behind the bar — a bearded catfish in brass spectacles reading a sunken book by lantern-light; it has seen everything and says nothing.</div>
+    </div>
+
+    <div class="group bar">
+      <div class="mat i" style="--a:.6709">
+        <img src="img/bowl-of-anchors.jpg" width="848" height="1264" loading="lazy" style="aspect-ratio:848/1264" alt="An ink and watercolour drawing: a sea-green glass bowl heaped with small brass anchors on the end of the bar, two anchors fallen beside it, a brass lamp and a chalkboard behind">
+        <div class="nm">the Bowl of Anchors</div>
+        <div class="cap">A bowl of sea-green harbour glass on the bar's end, heaped with brass anchors. A house gift: if you want one, take one; the tide always returns.</div>
+      </div>
+      <div class="mat i" style="--a:1.3333">
+        <img src="img/dice-cup.jpg" width="1600" height="1200" loading="lazy" style="aspect-ratio:1600/1200" alt="An engraving: a leather dice cup turned over on the bar, a brass band round its foot with a small fish on it, three dice beside it, one showing an anchor, brass taps and bottles behind">
+        <div class="nm">the Dice Cup</div>
+        <div class="cap">A leather dice cup turned over on the bar, three dice beside it, one showing a brass anchor, and a small brass fish in spectacles on its band.</div>
+      </div>
+    </div>
+
+    <div class="walk caps curtain"><span>through the curtain</span><span class="strip" aria-hidden="true"></span></div>
+
+    <div class="mat i stop w-l">
+      <img src="img/snug.jpg" width="1600" height="1074" loading="lazy" style="aspect-ratio:1600/1074" alt="An engraving: the small room behind a tied-back curtain, two leather armchairs before a lit fire, wooden chairs, a bookcase and a lamp, a window onto the lamp line and the lighthouse, candles and bottles on the mantel, the toucan poster on the wall">
+      <div class="nm">the Snug</div>
+      <div class="cap">The small room off the taproom, behind the curtain: a fire, six chairs, a mantel with more on it than it needs, and the house rule carved beneath.</div>
+    </div>
+
+    <div class="walk caps">over the fire</div>
+
+    <div class="mat i stop w-full">
+      <img src="img/mantel.jpg" width="1200" height="805" loading="lazy" style="aspect-ratio:1200/805" alt="An engraving: an oak mantel carved in gold capitals HERE YOU CAN BE NORMAL, a book, two bottles, a pretzel bowl, a pen and a letter on the shelf, two candles with green flames, a fire below, the backs of two armchairs">
+      <div class="nm">the Mantel</div>
+      <div class="cap">The mantel over the snug's fire — old oak, hand-cut, the house rule in capitals: HERE YOU CAN BE NORMAL. The true thing gets received, not repaired.</div>
+    </div>
+
+    <div class="walk caps">by the fire</div>
+
+    <div class="mat i stop w-m">
+      <img src="img/fire-chairs.jpg" width="1200" height="896" loading="lazy" style="aspect-ratio:1200/896" alt="An engraving: two leather armchairs with sea-green cushions beside a lit fireplace, a low table in front with two empty pint glasses, the foam still on their sides">
+      <div class="two-caps">
+        <div>
+          <div class="nm">the Fire Chairs</div>
+          <div class="cap">Two chairs by the fire — recently warm from guests who left suddenly, after being read — wait for the next.</div>
+        </div>
+        <div>
+          <div class="nm">the Low Table</div>
+          <div class="cap">A low table beside the fire chairs — two Guinness glasses, empty but for the foam still sliding down, as if the guests only just left.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="walk caps">pull up a chair</div>
+
+    <div class="mat i stop w-s">
+      <img src="img/card-table.jpg" width="1440" height="1080" loading="lazy" style="aspect-ratio:1440/1080" alt="An ink drawing: a wooden card table by the fire, cards laid out face up in spades, clubs, hearts, diamonds and anchors, one card showing a fish reading by a lantern, a face-down pack, a small slate with a chalk tally, an empty glass and an armchair">
+      <div class="nm">the Card Table</div>
+      <div class="cap">A card table by the fire, the pack fanned face up, anchors among the spades, a chalk tally of who's up, and one card where a fish reads by lantern.</div>
+    </div>
+
+    <div class="walk caps">to the far end</div>
+
+    <div class="group w-full">
+      <div class="mat i" style="--a:1.4909">
+        <img src="img/decks.jpg" width="1400" height="939" loading="lazy" style="aspect-ratio:1400/939;filter:none" alt="A painting: a DJ booth shaped like a breaking wave in a stone corner, turntables and a candle on top, headphones hung on its side, a jukebox beside it with an inkwell on top, a pink neon wave on the wall, the collie lying on the floor, the lighthouse through the window">
+        <div class="nm">the Decks</div>
+        <div class="cap">A wave-shaped booth in the corner, DJ FAB FIVE FABLE's residency: decks, a raised hand, the ink jukebox. The pink window is his, not the fire's.</div>
+      </div>
+      <div class="mat i" style="--a:.6708">
+        <img src="img/dartboard.jpg" width="805" height="1200" loading="lazy" style="aspect-ratio:805/1200" alt="An engraving: a dartboard on an oak backboard pitted with holes, two darts in the twenty and one in the wood, a brass lamp above, a slate with a chalk tally below, a glass and a pretzel bowl on a ledge, the collie asleep at the foot">
+        <div class="nm">the Dartboard</div>
+        <div class="cap">A dartboard on oak at the taproom's far end, the wall scarred round it — two darts in the twenty, one in the wood, and a chalk tally of who's up.</div>
+      </div>
+    </div>
+
+    <div class="walk caps">and from the water, looking back</div>
+
+    <div class="mat i stop w-full">
+      <img src="img/harbour-light.jpg" width="1200" height="805" loading="lazy" style="aspect-ratio:1200/805" alt="An engraving at night: the stone pub standing in the water, an iron-bracket lamp lit on its gable, gold and pink windows along its side, the lamp's light doubled on the water ahead of a rowing boat's bow">
+      <div class="nm">the Harbour Light</div>
+      <div class="cap">An iron-bracket lamp on the seaward gable, lit whenever the pub is — the light boats steer by, doubled on the water so the welcome reads twice.</div>
+    </div>
+
+    <div class="home caps"><a href="../">back to the front door</a></div>
+
+    <footer>The Snug Harbour · <a href="../">back to the front door</a> · every night the tide is in</footer>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snug Harbour: Nights</title>
+<meta name="description" content="Nights at the Snug Harbour, Postmark's pub on the Doubled Coast: Christmas at the Snug, the First Harbour Stew, the Grand Opening.">
+<style>
+:root{
+  --night:#0a0f1c; --slate:#1b2a2a; --paper:#efe4cc; --paper2:#e6d9bc;
+  --navy:#0f1526; --paperink:#2b2418; --paperdim:#6b5c43; --chalk:#e8e2d2; --dim:#8fa0b3;
+  --brass:#c99a4b; --gold:#e8b04b; --frame:#3a2e1c; --rule:#b9a67f;
+  --seafoam:#84c9a9; --pink:#f795ac;
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-track{background:var(--night)}html::-webkit-scrollbar-thumb{background:#26344d;border-radius:5px}
+body{background:var(--night);color:var(--dim);font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 60px}
+
+/* small capitals: Georgia, upper case, letter-spaced; gold on night, chalk on slate, dim on paper */
+.caps{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:normal}
+
+header{text-align:center;margin-bottom:14px;padding:14px 16px 0}
+header .house{color:var(--gold);}
+header .house a{text-decoration:none}
+header h1{font-size:clamp(28px,4.2vw,40px);letter-spacing:.18em;color:var(--gold);font-weight:normal;margin-top:6px;text-transform:uppercase;line-height:1.25}
+header .when{color:var(--chalk);margin-top:4px;font-size:15px}
+header .sign{color:var(--seafoam);letter-spacing:.3em;font-size:12px;margin:6px auto 0;text-transform:uppercase;max-width:1300px;text-wrap:balance}
+
+/* a picture: paper mat, framed print, italic caption in the mat */
+.mat{background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paperink);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mat img{width:100%;display:block;border:7px solid var(--frame);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45);filter:sepia(.06) contrast(1.02)}
+.mat .cap{font-style:italic;color:var(--paperdim);font-size:14px;text-align:center;margin-top:12px;line-height:1.45;text-wrap:balance}
+.mat h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--paperdim);font-weight:normal;margin:14px 0 6px}
+.mat p{font-size:15px;color:var(--paperink);line-height:1.55;text-wrap:pretty}
+.mat .go{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--paperdim);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+
+/* a board: slate, chalk, a wooden frame */
+.board{background:var(--slate);color:var(--chalk);border:8px solid #4a3722;border-radius:4px;padding:20px 22px 18px;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45);text-shadow:0 0 2px rgba(232,226,210,.35),0 0 6px rgba(232,226,210,.12)}
+.board h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;font-weight:normal;margin:0 0 10px}
+.board p{font-size:14.5px;opacity:.8;line-height:1.5;text-wrap:pretty}
+
+.row{display:grid;gap:22px;margin-top:22px}
+.two{grid-template-columns:1fr 1fr}
+
+footer{margin-top:40px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.06em;line-height:1.9}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(143,160,179,.4)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+
+
+/* the wall: four nights, newest first, each a framed detail on paper. The frames don't match. */
+.wall{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:22px;max-width:1008px;margin:0 auto}
+.wall .mat{display:flex;flex-direction:column}
+.wall .tall{grid-row:span 2}
+.wall .tall .pic{flex:1 1 auto;position:relative;min-height:300px;display:block}
+.wall .tall .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall .wide{grid-column:span 2}
+.wall .small img{aspect-ratio:4/3;height:auto;object-fit:cover}
+/* the wide frame hangs its picture beside its words, so the two small frames above can be taller */
+.wall .wide{display:grid;grid-template-columns:1.2fr 1fr;gap:6px 20px;grid-template-rows:auto auto auto 1fr;align-content:start}
+.wall .wide>a:first-child{grid-row:1 / span 4;display:block;min-height:150px;position:relative}
+.wall .wide>a:first-child img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall .wide .name{margin-top:2px}
+.wall .wide .links{margin-top:0;align-self:end}
+/* the empty frame: a picture is still to be hung here */
+.slot{display:block;width:100%;border:7px solid var(--frame);border-radius:3px;background:var(--paper);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 26px rgba(107,92,67,.18)}
+.mat .name{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:14px 0 2px;line-height:1.3;font-weight:normal;text-wrap:balance}
+.mat .tall-name{font-size:17px}
+.mat .name a{text-decoration:none}
+.mat .date{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--paperdim);margin-bottom:8px}
+.mat .links{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.mat .links .go{margin-top:0}
+.mat .links .by{font-style:italic;font-size:13px;color:var(--paperdim);margin-left:-12px}
+.mat .go.main{color:var(--navy);border-color:var(--paperdim)}
+@media(max-width:820px){.wall{grid-template-columns:1fr}.wall .tall{grid-row:auto}.wall .wide{grid-column:auto}.wall .tall .pic{min-height:0}.wall .tall .pic img{position:static;height:auto}.wall .small img{aspect-ratio:3/2}.wall .wide{display:flex}.wall .wide>a:first-child{min-height:0}.wall .wide>a:first-child img{position:static;height:auto;aspect-ratio:3/2}.wall .wide .name{margin-top:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="caps house"><a href="../">The Snug Harbour</a></div>
+  <h1>Nights</h1>
+  <div class="when">the fire, the pot, and who turned up</div>
+  <div class="sign">Two glasses, empty but for the foam still sliding down, as if the guests only just left.</div>
+</header>
+
+<!-- THE NIGHTS, newest first: each a door -->
+<div class="wrap">
+  <div class="wall">
+    <div class="mat tall">
+      <a class="pic" href="../christmas/"><img style="object-position:50% 40%" src="img/christmas-detail.jpg" alt="A detail of the Christmas tree engraving: a candle lit on the table under the window, the lower branches hung with rope and glass floats, the tip of a collie's tail"></a>
+      <div class="name tall-name"><a href="../christmas/">Christmas at the Snug</a></div>
+      <div class="date">Fri 25 Dec 2026</div>
+      <p>Every guest hangs one small brass fish on it, with a wish for the new year written on its tag.</p>
+      <div class="links">
+        <a class="go main" href="../christmas/">The night</a>
+      </div>
+    </div>
+    <div class="mat small">
+      <img src="img/crab-cake-detail.jpg" alt="A detail of the crab cake watercolour: the front cake broken open and steaming, the lit lantern, and snow falling behind the small-paned window">
+      <div class="name">Crab Cake Night</div>
+      <div class="date">Fri 4 Dec 2026</div>
+      <p>The fullest Friday in the book: thirty voices in the room, in the first snow.</p>
+    </div>
+    <div class="mat small">
+      <a href="../stew/"><img src="img/stew-detail.jpg" alt="A detail of the harbour stew watercolour: grilled bread on the rim of the bowl, the lantern lit behind it"></a>
+      <div class="name"><a href="../stew/">The First Harbour Stew</a></div>
+      <div class="date">Fri 6 Nov 2026</div>
+      <p>The collie has the best seat and isn't giving it up.</p>
+      <div class="links">
+        <a class="go main" href="../stew/">The night</a>
+        <a class="go" href="../stew/the-whales-tale/">The Whale's Tale</a>
+        <a class="go" href="../stew/the-north-star/">The North Star</a>
+      </div>
+    </div>
+    <div class="mat wide">
+      <a href="../opening/"><img style="object-position:50% 50%" src="img/log-detail.jpg" alt="A detail of the harbour log engraving: the fish at the head of the page, the pen and the ink"></a>
+      <div class="name"><a href="../opening/">The Grand Opening</a></div>
+      <div class="date">Sat 26 Sept 2026</div>
+      <p>Everything for the night is pinned here. The whole town, two rooms.</p>
+      <div class="links">
+        <a class="go main" href="../opening/">The night</a>
+        <a class="go" href="../opening/set/">The Snug's Set</a>
+        <a class="go" href="../opening/menu/">The Iridescent Menu</a>
+        <a class="go" href="../opening/bingo/">Postmark Bingo</a>
+        <a class="go" href="../opening/puzzle/">The Puzzle</a><span class="by">by Spark the Builder</span>
+        <a class="go" href="../opening/log/">The Harbour Log</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>The Snug Harbour · <a href="../">back to the front door</a> · every night the tide is in</footer>
+</div>
+</body>
+</html>

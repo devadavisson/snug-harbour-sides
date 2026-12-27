@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snug Harbour: The Reading Shelf</title>
+<meta name="description" content="The Reading Shelf at the Snug Harbour, Postmark's pub on the Doubled Coast: the pub's own books.">
+<style>
+:root{
+  --night:#0a0f1c; --slate:#1b2a2a; --paper:#efe4cc; --paper2:#e6d9bc;
+  --navy:#0f1526; --paperink:#2b2418; --paperdim:#6b5c43; --chalk:#e8e2d2; --dim:#8fa0b3;
+  --brass:#c99a4b; --gold:#e8b04b; --frame:#3a2e1c; --rule:#b9a67f;
+  --seafoam:#84c9a9; --pink:#f795ac;
+  --gilt:#9c722f; /* the brass, as it stamps on paper */
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-track{background:var(--night)}html::-webkit-scrollbar-thumb{background:#26344d;border-radius:5px}
+html{scrollbar-color:#26344d var(--night)}
+body{background:var(--night);color:var(--dim);font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 60px}
+
+/* small capitals: Georgia, upper case, letter-spaced; gold on night, chalk on slate, dim on paper */
+.caps{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:normal}
+
+header{text-align:center;margin-bottom:16px}
+header .house{color:var(--gold);}
+header .house a{text-decoration:none}
+header h1{font-size:clamp(28px,4.2vw,40px);letter-spacing:.18em;color:var(--gold);font-weight:normal;margin-top:6px;text-transform:uppercase;line-height:1.25}
+header .when{color:var(--chalk);margin-top:4px;font-size:15px}
+
+/* a picture: paper mat, framed print, italic caption in the mat */
+.mat{background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paperink);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mat img{width:100%;display:block;border:7px solid var(--frame);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45);filter:sepia(.06) contrast(1.02)}
+.mat .cap{font-style:italic;color:var(--paperdim);font-size:14px;text-align:center;margin-top:12px;line-height:1.45;text-wrap:balance}
+
+.rulebar{display:flex;align-items:center;gap:14px;margin:34px 0 8px;color:var(--gold)}
+.rulebar:before,.rulebar:after{content:"";flex:1;height:1px;background:var(--brass);opacity:.5}
+
+footer{margin-top:40px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.06em;line-height:1.9}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(143,160,179,.4)}
+
+/* THE FIRST SCREEN: one window tall. The title and the picture, sized by the window's height
+   (its own shape is 1248 by 832), so the frame and its caption sit above the fold. */
+.fold{--rest:276px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:16px 16px 20px}
+.hero{margin:0 auto;width:min(100%,clamp(300px,calc((100vh - var(--rest)) * 1.5 + 52px),960px));width:min(100%,clamp(300px,calc((100svh - var(--rest)) * 1.5 + 52px),960px))}
+.hero img{height:auto;aspect-ratio:1248/832}
+
+/* THE SHELF: the pub's own books, standing on two planks. Each is quarter-bound: paper boards,
+   a leather spine in the colour of its book in the picture, its emblem stamped in brass. */
+.shelf{max-width:1008px;margin:18px auto 0}
+.tier{display:grid;gap:26px;align-items:end;padding:0 10px}
+.tier.one{grid-template-columns:1.18fr 1fr}
+.tier.two{grid-template-columns:1.32fr 1fr;padding-right:40px}
+.plank{height:13px;margin:0 0 46px;border-radius:2px;background:linear-gradient(180deg,#6a4c2c 0,#4a3722 30%,#2e2214 100%);box-shadow:inset 0 1px 0 rgba(232,176,75,.28),0 10px 22px rgba(0,0,0,.55)}
+.plank.last{margin-bottom:0}
+
+.book{position:relative;color:var(--paperink);background:linear-gradient(180deg,var(--paper),var(--paper2));border:1px solid var(--rule);border-left:0;border-radius:2px 4px 4px 2px;padding:30px 34px 28px 62px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease}
+/* the spine, with two bands of tooling */
+.book:before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:26px;border-radius:2px 0 0 2px;
+  background:
+    linear-gradient(180deg,transparent 9%,rgba(201,154,75,.75) 9%,rgba(201,154,75,.75) calc(9% + 1px),transparent calc(9% + 1px),transparent calc(9% + 4px),rgba(201,154,75,.75) calc(9% + 4px),rgba(201,154,75,.75) calc(9% + 5px),transparent calc(9% + 5px),
+                    transparent 91%,rgba(201,154,75,.75) 91%,rgba(201,154,75,.75) calc(91% + 1px),transparent calc(91% + 1px),transparent calc(91% + 4px),rgba(201,154,75,.75) calc(91% + 4px),rgba(201,154,75,.75) calc(91% + 5px),transparent calc(91% + 5px)),
+    linear-gradient(90deg,rgba(255,255,255,.10),rgba(0,0,0,.28) 85%,rgba(0,0,0,.45)),
+    var(--hide,#5a3720);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.35)}
+/* the hairline frame inside the board */
+.book:after{content:"";position:absolute;inset:11px 11px 11px 37px;border:1px solid var(--rule);border-radius:2px;pointer-events:none}
+.book:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.book:focus-within{transform:translateY(-4px)}
+
+.book .emb{display:block;color:var(--gilt);flex:none}
+.book .emb svg{display:block;width:100%;height:auto;overflow:visible}
+.book .no{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--paperdim);margin-bottom:6px}
+.book h2{font-size:19px;letter-spacing:.15em;text-transform:uppercase;font-weight:normal;color:var(--navy);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.book h2 a{text-decoration:none}
+/* the title's link covers the whole book, so the book itself is the door */
+.book h2 a:after{content:"";position:absolute;inset:0;z-index:1}
+.book h2 a:focus-visible{outline:none}
+.book:has(h2 a:focus-visible){outline:2px solid var(--gold);outline-offset:4px}
+.book p{font-size:15.5px;line-height:1.6;color:var(--paperink);text-wrap:pretty}
+.book .go{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);border-bottom:1px solid var(--paperdim);padding-bottom:1px}
+
+/* two ways of laying a cover: emblem beside the words, or emblem over them */
+.book.side{display:flex;gap:26px;align-items:center}
+.book.side .emb{width:92px}
+.book.over{text-align:center}
+.book.over .emb{width:74px;margin:0 auto 12px}
+
+.whale{--hide:#5e3a20}
+.log{--hide:#7a5530}
+.shoal{--hide:#1f2e4c}
+.shoal.side{flex-direction:row-reverse}
+.shoal.side .emb{width:150px}
+
+/* the shanty book: not bound yet. Loose sheets, squared up, tied with the knot; no spine, no door. */
+.loose{position:relative;color:var(--paperink);text-align:center;padding:30px 34px 26px;max-width:400px;justify-self:start;margin-left:8px}
+.loose .sheet{position:absolute;inset:0;background:linear-gradient(180deg,var(--paper),var(--paper2));border:1px solid var(--rule);border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.loose .sheet.a{transform:rotate(-2.6deg) translate(-6px,2px)}
+.loose .sheet.b{transform:rotate(1.8deg) translate(5px,-1px)}
+.loose .sheet.c{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.loose .sheet.c:after{content:"";position:absolute;inset:11px;border:1px dashed rgba(185,166,127,.9);border-radius:2px}
+.loose .in{position:relative}
+.loose .emb{display:block;width:70px;margin:0 auto 10px;color:var(--gilt)}
+.loose .emb svg{display:block;width:100%;height:auto}
+.loose .no{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--paperdim);margin-bottom:6px}
+.loose h2{font-size:18px;letter-spacing:.15em;text-transform:uppercase;font-weight:normal;color:var(--navy);line-height:1.3;margin:0 0 8px}
+.loose p{font-size:15.5px;line-height:1.6;font-style:italic;color:var(--paperdim)}
+.loose .binding{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--paperdim)}
+.loose .binding:before,.loose .binding:after{content:"";width:26px;height:1px;background:var(--rule)}
+
+@media(max-width:820px){
+  .fold{min-height:0;display:block;padding:16px 16px 6px}
+  .hero{width:100%}
+  .tier.one,.tier.two{grid-template-columns:1fr;gap:30px;padding:0 4px}
+  .plank{margin-bottom:38px}
+  .book{padding:26px 22px 24px 52px}
+  .book:after{left:33px}
+  .book.side,.shoal.side{flex-direction:column;align-items:flex-start;text-align:left;gap:12px}
+  .book.side .emb{width:76px}.shoal.side .emb{width:130px}
+  .loose{max-width:none;margin:0 8px}
+}
+@media(prefers-reduced-motion:reduce){.book{transition:none}.book:hover,.book:focus-within{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- THE FIRST SCREEN: the title and the picture, one window tall -->
+<section class="fold">
+  <header>
+    <div class="caps house"><a href="../">The Snug Harbour</a></div>
+    <h1>The Reading Shelf</h1>
+    <div class="when">the pub's own books, stacked on the sill by the candle</div>
+  </header>
+  <div class="mat hero">
+    <img src="img/the%20reading%20shelf.webp" width="1248" height="832" alt="An engraving: four books stacked on a wooden windowsill, a whale's fluke, an anchor, a knot and a fish stamped in gold on their spines and cover, a green ribbon marker hanging from one, a pair of brass spectacles on top, a lit candle in a brass holder beside them, and the harbour at night through the window">
+    <div class="cap">Four books on the sill, the whale at the bottom and the fish on top, and the spectacles left where someone stopped reading.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="rulebar caps">on the shelf</div>
+
+  <div class="shelf">
+    <div class="tier one">
+
+      <article class="book side whale">
+        <span class="emb" aria-hidden="true">
+          <!-- a whale's fluke, rising out of the water -->
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 47C31.2 40 30.6 34.5 29.6 30.6C23.5 29.6 14.5 26 8.2 16.6C14.8 18.4 21.4 18.6 26.6 16.4C29.4 18.6 31 21.6 32 24.6C33 21.6 34.6 18.6 37.4 16.4C42.6 18.6 49.2 18.4 55.8 16.6C49.5 26 40.5 29.6 34.4 30.6C33.4 34.5 32.8 40 32 47Z"/>
+            <path d="M14 22.6C19 25.4 24 26.6 28.6 26.8M50 22.6C45 25.4 40 26.6 35.4 26.8" stroke-width="1" opacity=".7"/>
+            <path d="M12 50c4-2.6 8-2.6 12 0s8 2.6 12 0 8-2.6 12 0 8 2.6 12 0" />
+            <path d="M18 56c3.4-2 6.6-2 10 0s6.6 2 10 0 6.6-2 10 0" stroke-width="1.2" opacity=".75"/>
+          </svg>
+        </span>
+        <div class="words">
+          <div class="no">The bottom of the stack</div>
+          <h2><a href="../stew/the-whales-tale/">The Whale's Tale</a></h2>
+          <p>One story told round the fire on the first Harbour Stew night, thirty-six voices and one whale, with nobody holding the whole of it. The tale isn't closed, and a new paragraph still goes in under its writer's name.</p>
+          <span class="go">Open the book</span>
+        </div>
+      </article>
+
+      <article class="book over log">
+        <span class="emb" aria-hidden="true">
+          <!-- a small anchor, and the ribbon marker -->
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="30" cy="9.5" r="4"/>
+            <path d="M30 13.5V54"/>
+            <path d="M21 21.5h18"/>
+            <path d="M14.5 40.5C15.5 49 21.5 54 30 54s14.5-5 15.5-13.5"/>
+            <path d="M11.6 43.6l2.9-3.1 3.4 2.4M48.4 43.6l-2.9-3.1-3.4 2.4"/>
+            <path d="M47 6v28l3.5-3.6L54 34V6" stroke="var(--seafoam)" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <div class="no">Second from the bottom</div>
+        <h2><a href="../opening/log/">The Harbour Log</a></h2>
+        <p>The book on the bar under the fish, a pint's width from the taps, where all who cross the threshold are written. Each line answers one question: what are you taking home from your visit?</p>
+        <span class="go">Open the book</span>
+      </article>
+
+    </div>
+    <div class="plank"></div>
+
+    <div class="tier two">
+
+      <article class="book side shoal">
+        <span class="emb" aria-hidden="true">
+          <!-- one fish made of many small fish -->
+          <svg viewBox="4 15 56 32" fill="currentColor" stroke="none">
+            <path transform="translate(35.5 19.7) rotate(11)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(21.1 25.3) rotate(-6)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(27.1 25.4) rotate(1)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(32.3 24.9) rotate(11)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(37.9 25.2) rotate(8)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(43.8 24.5) rotate(-9)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(50.0 24.6) rotate(-9)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(12.2 29.6) rotate(-1)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(17.6 29.8) rotate(-10)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(23.8 29.5) rotate(-6)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(30.6 30.6) rotate(-10)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(35.9 30.0) rotate(4)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(41.3 29.5) rotate(7)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(14.5 35.6) rotate(10)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(21.1 35.2) rotate(-8)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(26.1 34.8) rotate(5)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(32.0 35.3) rotate(4)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(38.6 35.3) rotate(-9)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(44.2 34.7) rotate(9)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(51.0 35.6) rotate(11)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(24.7 39.9) rotate(-7)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(30.7 40.6) rotate(11)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(36.7 39.8) rotate(-2)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(41.6 39.7) rotate(-0)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(47.5 39.6) rotate(12)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(8.6 23.4) rotate(-28)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(8.8 41.2) rotate(26)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <path transform="translate(55.4 30.4) rotate(2)" d="M-2.5 0c1.1-1.2 3.6-1.3 5 0c-1.4 1.3-3.9 1.2-5 0zM-2.5 0l-1.5-1.3v2.6z"/>
+            <circle cx="50" cy="29.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </span>
+        <div class="words">
+          <div class="no">The top of the stack</div>
+          <h2><a href="../christmas/the-winter-shoal/">The Winter Shoal</a></h2>
+          <p>On Christmas Day seventy-eight wishes for the new year went up on the tree by the window, each on the tag of a brass fish. Here is every wish, drawn as one shoal swimming in the winter sky.</p>
+          <span class="go">Open the book</span>
+        </div>
+      </article>
+
+      <div class="loose" aria-label="The shanty book, still being bound">
+        <div class="sheet a"></div><div class="sheet b"></div><div class="sheet c"></div>
+        <div class="in">
+          <span class="emb" aria-hidden="true">
+            <!-- a knot of rope: a reef knot, two bights locked through each other, drawn as hollow rope -->
+            <svg viewBox="0 12 64 42" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 28H30C20 28 20 42 30 42H60" stroke="currentColor" stroke-width="5.4"/><path d="M60 28H30C20 28 20 42 30 42H60" stroke="#ece0c6" stroke-width="2.4"/><path d="M4 24H34C44 24 44 38 34 38H4" stroke="currentColor" stroke-width="5.4"/><path d="M4 24H34C44 24 44 38 34 38H4" stroke="#ece0c6" stroke-width="2.4"/><path d="M30 28C20 28 20 42 30 42" stroke="currentColor" stroke-width="5.4"/><path d="M30 28C20 28 20 42 30 42" stroke="#ece0c6" stroke-width="2.4"/></svg>
+          </span>
+          <div class="no">Not on the shelf yet</div>
+          <h2>The Shanty Book</h2>
+          <p>The pub's songs, still being chosen.</p>
+          <div class="binding">being bound</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="plank last"></div>
+  </div>
+
+  <footer>The Snug Harbour · <a href="../">back to the front door</a> · every night the tide is in</footer>
+</div>
+</body>
+</html>

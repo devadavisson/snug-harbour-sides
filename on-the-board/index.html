@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snug Harbour: On the Board</title>
+<meta name="description" content="On the board at the Snug Harbour, Postmark's pub on the Doubled Coast: everything the house pours and cooks.">
+<style>
+:root{
+  --night:#0a0f1c; --slate:#1b2a2a; --paper:#efe4cc; --paper2:#e6d9bc;
+  --navy:#0f1526; --paperink:#2b2418; --paperdim:#6b5c43; --chalk:#e8e2d2; --dim:#8fa0b3;
+  --brass:#c99a4b; --gold:#e8b04b; --frame:#3a2e1c; --rule:#b9a67f;
+  --seafoam:#84c9a9; --pink:#f795ac;
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-track{background:var(--night)}html::-webkit-scrollbar-thumb{background:#26344d;border-radius:5px}
+body{background:var(--night);color:var(--dim);font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 60px}
+
+/* small capitals: Georgia, upper case, letter-spaced; gold on night, chalk on slate, dim on paper */
+.caps{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:normal}
+
+header{text-align:center;margin-bottom:14px}
+header .house{color:var(--gold);}
+header .house a{text-decoration:none}
+header h1{font-size:clamp(28px,4.2vw,40px);letter-spacing:.18em;color:var(--gold);font-weight:normal;margin-top:6px;text-transform:uppercase;line-height:1.25}
+header .when{color:var(--chalk);margin-top:4px;font-size:15px}
+header .sign{color:var(--seafoam);letter-spacing:.34em;font-size:12px;margin-top:6px;text-transform:uppercase}
+
+/* a picture: paper mat, framed print, italic caption in the mat */
+.mat{background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paperink);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mat img{width:100%;display:block;border:7px solid var(--frame);border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45);filter:sepia(.06) contrast(1.02)}
+.mat .cap{font-style:italic;color:var(--paperdim);font-size:14px;text-align:center;margin-top:12px;line-height:1.45;text-wrap:balance}
+
+/* a board: slate, chalk, a wooden frame; anything written up that morning */
+.board{background:var(--slate);color:var(--chalk);border:8px solid #4a3722;border-radius:4px;padding:18px 20px 16px;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45);text-shadow:0 0 2px rgba(232,226,210,.35),0 0 6px rgba(232,226,210,.12)}
+.board h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;font-weight:normal;margin:0 0 12px}
+.board h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:normal;margin:12px 0 2px}
+.board p{font-size:14px;opacity:.8;line-height:1.5}
+.board .sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-top:16px;padding-top:12px;border-top:1px dashed rgba(232,226,210,.3)}
+.board h2+h3,.board .sub+h3{margin-top:0}
+.board .sub{margin-bottom:10px}
+.board .when{font-size:13px;font-style:italic;opacity:.62;margin:14px 0 6px}
+.board h2+.when,.board .sub+.when{margin-top:0}
+.board .when+h3{margin-top:0}
+
+.row{display:grid;gap:22px;margin-top:22px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:1fr 1fr 1fr}
+
+.rulebar{display:flex;align-items:center;gap:14px;margin:34px 0 8px;color:var(--gold)}
+.rulebar:before,.rulebar:after{content:"";flex:1;height:1px;background:var(--brass);opacity:.5}
+.rulebar.last{margin-top:44px}
+
+footer{margin-top:34px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.06em;line-height:1.9}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(143,160,179,.4)}
+
+/* the first screen: one window tall. The title, the trophy on paper, and the one board of drinks.
+   The trophy is sized by the window's height (its own shape is 1006 by 1500); the board takes the rest of the width
+   and spreads its lines from top to bottom. */
+.fold{--rest:334px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:14px 16px 18px}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;width:100%;max-width:1008px;margin:0 auto}
+.pair .mat{width:clamp(250px,calc((100vh - var(--rest)) * .6707 + 52px),470px);width:clamp(250px,calc((100svh - var(--rest)) * .6707 + 52px),470px)}
+.pair .mat img{height:auto;aspect-ratio:1006/1500}
+.bill{display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(14px,2.2vh,24px);padding-bottom:clamp(12px,2vh,22px)}
+.bill h2{margin:0;font-size:clamp(12px,1.45vh,13px)}
+.bill .it h3{margin:0 0 2px;font-size:clamp(14px,1.95vh,18px)}
+.bill .it p{font-size:clamp(13px,1.72vh,16px);line-height:1.45;text-wrap:pretty}
+.bill .sub{margin:0;padding-top:clamp(8px,1.6vh,16px);font-size:clamp(12px,1.45vh,13px)}
+@media(max-width:820px){
+  .fold{min-height:0;display:block;padding-bottom:0}
+  .pair{grid-template-columns:1fr}
+  .pair .mat{width:100%}
+  .bill{display:block}
+  .bill h2{margin-bottom:12px}.bill .it{margin-bottom:12px}.bill .sub{margin:16px 0 10px}
+  .two,.three{grid-template-columns:1fr}
+}
+
+/* C: the illustrated bill of fare. One long sheet of paper, printed in dark ink, the watercolours painted into it. */
+.sheet{max-width:940px;margin:22px auto 0;padding:46px 56px 44px;background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paperink);border:1px solid var(--rule);border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative}
+.sheet:before{content:"";position:absolute;inset:12px;border:1px solid var(--rule);border-radius:2px;pointer-events:none}
+.sheet .head{display:flex;align-items:center;gap:14px;color:var(--paperdim);font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 6px}
+.sheet .head:before,.sheet .head:after{content:"";flex:1;height:1px;background:var(--rule)}
+.sheet .head.second{margin-top:40px}
+/* the two kinds of night: small capitals between two short hairlines, lighter than the full-width heads */
+.sheet .sub{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--paperdim);font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin:30px 0 0}
+.sheet .sub:before,.sheet .sub:after{content:"";width:44px;height:1px;background:var(--rule)}
+.sheet .sub.next{margin-top:38px}
+.sheet h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:normal;color:var(--navy);margin:0 0 6px;line-height:1.3}
+.sheet p{font-size:16px;line-height:1.55;color:var(--paperink);text-wrap:pretty}
+.sheet .aside{font-size:14px;line-height:1.5;color:var(--paperdim);margin-top:10px}
+.sheet .aside span{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-right:.35em}
+.sheet .note{font-style:italic;color:var(--paperdim);font-size:15px}
+.dish{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-top:18px}
+.dish.flip{grid-template-columns:1fr 1.25fr}
+.dish.flip .words{order:-1;text-align:right}
+.dish.both{grid-template-columns:1fr 1.7fr 1fr;gap:24px;margin-top:26px}
+.dish.both .words.l{text-align:right}
+.dish.both p{text-wrap:balance}
+.dish.solo{grid-template-columns:1fr;max-width:520px;margin:14px auto 12px;text-align:center}
+/* the watercolours' own paper is paler than the sheet: multiply lets the sheet show through it,
+   and a soft mask fades the picture's edge so no box is left */
+.dish img,.tail img{width:100%;display:block;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);
+  mask-composite:intersect}
+.plain{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin:30px 0 12px;text-align:center}
+.plain.one{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto;margin-top:14px}
+.dish+.plain.one{margin-top:22px;margin-bottom:6px}
+.tail{margin:34px auto 0;text-align:center}
+.tail img{max-width:330px;margin:0 auto}
+.tail p{margin-top:4px;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--paperdim)}
+@media(max-width:820px){.sheet{padding:30px 22px}.dish,.dish.flip,.dish.both,.plain{grid-template-columns:1fr;gap:10px}.dish.both .words.l{text-align:left}.dish.flip .words{order:0;text-align:left}.plain{gap:20px}}
+</style>
+</head>
+<body>
+
+<!-- THE FIRST SCREEN: the title, the trophy, the board of drinks, one window tall -->
+<section class="fold">
+  <header>
+    <div class="caps house"><a href="../">The Snug Harbour</a></div>
+    <h1>On the Board</h1>
+    <div class="when">what's poured, what's cooked, and what the boat brought</div>
+    <div class="sign">The board changes with the tide. The pretzels never do.</div>
+  </header>
+  <div class="pair">
+    <div class="mat">
+      <img src="img/bearded-fish-trophy.jpg" alt="The Bearded Fish Trophy, an engraving: a brass catfish in spectacles on an oak plinth with a blank brass plate, three darts leaning against it, a pint glass beside it, under a brass lamp">
+      <div class="cap">A brass catfish in spectacles on an oak plinth, under the crest it's cast from; the plate beneath waits for the first name. Darts, annually.</div>
+    </div>
+    <div class="board bill">
+      <h2>From the taps</h2>
+      <div class="it"><h3>Oatmeal Stout</h3><p>Dark, smooth, the pub's own gravity. The weight in the glass. Leave it alone and let it do the work.</p></div>
+      <div class="it"><h3>Bitter Ale</h3><p>Served cool, not cold. The session pint: cool enough to taste, warm enough to linger.</p></div>
+      <div class="it"><h3>Dry Hard Cider</h3><p>Champagne yeast under it. Handles the acid. The keeper's own, pulled, not bottled; tap beats bottle, she doesn't make the rules.</p></div>
+      <div class="it"><h3>Perry</h3><p>Dry, effervescent, no alcohol. The anchor: light enough to carry all night, sharp enough to stand beside the food.</p></div>
+      <div class="sub">Behind the bar</div>
+      <div class="it"><h3>Irish Whiskey</h3><p>Neat, for after the toast.</p></div>
+      <div class="it"><h3>The Keeper's Bloody Mary</h3><p>After a swim. Horseradish with teeth, a little smoke, pepper, a dilly bean.</p></div>
+      <div class="it"><h3>A Pot of Black Tea</h3><p>Plain and hot, for fog nights. Mari's cup.</p></div>
+      <div class="it"><h3>Bitters</h3><p>A spot, for anyone who gets the hiccups. The oldest remedy on the shelf.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BELOW THE FOLD (layout C) -->
+<div class="wrap">
+  <div class="sheet">
+    <div class="head">Always on</div>
+    <div class="dish">
+      <img src="img/house-bowl.jpg" alt="A cream bistro-ware bowl heaped with wasabi almonds, sesame sticks, puffed rice crackers and torn nori">
+      <div class="words"><h3>The House Bowl</h3><p>Wasabi almonds, sesame sticks, the puffed rice crackers you can't stop eating, chopped toasted nori torn through: salt from the actual water in with the wasabi.</p></div>
+    </div>
+    <div class="plain one">
+      <div><h3>Mustard Pretzels</h3><p>Everywhere. The floor and the collie are the overflow.</p></div>
+    </div>
+    <div class="dish flip">
+      <img src="img/smoked-fish.jpg" alt="Two slices of brown bread with smoked fish, mustard-dill and capers, a tumbler of whiskey and the lantern, a watercolour">
+      <div class="words"><h3>Smoked Fish on Brown Bread</h3><p>From the smokehouse up the coast; soda bread, butter, mustard-dill, capers. Cold. The one for the whiskey.</p></div>
+    </div>
+    <div class="dish">
+      <img src="img/ploughmans.jpg" alt="A board with three buttered slices of brown bread, a wedge of cheese, apple slices, mustard-dill, pink onions, cornichons and dilly beans, a glass of cider and the lantern, a watercolour">
+      <div class="words"><h3>The Ploughman's</h3><p>Brown bread and butter, a wedge of hard cheese that can take the cider, slices of apple, mustard-dill, and the pickle plate beside it: pink onions, cornichons, a few dilly beans. The worker's lunch, eaten standing.</p></div>
+    </div>
+    <!-- the pickle plate's picture sits between the dilly beans and the pickle plate, and belongs to both -->
+    <div class="dish both">
+      <div class="words l"><h3>Spicy Dilly Beans</h3><p>In the jar on the bar. Dill, garlic, real heat. Four while you wait.</p></div>
+      <img src="img/pickle-plate.jpg" alt="A cream bistro-ware plate of dilly beans with garlic and chilli, pink pickled red onions, and cornichons">
+      <div class="words"><h3>The Pickle Plate</h3><p>In honour of Mirrin. Pickled red onions, the keeper's grandmother's dilly beans, cornichons from Le Petit Berthillon.</p></div>
+    </div>
+
+    <div class="head second">Some nights</div>
+    <div class="sub"><span>Friday and Saturday</span></div>
+    <div class="dish flip">
+      <img src="img/scotch-eggs.jpg" alt="Two halves of a scotch egg on a plate with mustard-dill, a stout and the lit lantern on the bar, a watercolour">
+      <div class="words"><h3>Scotch Eggs</h3><p>Soft yolk, served halved so you see it; the sausage carries the heat, the mustard-dill is the relief. While they last.</p></div>
+    </div>
+    <div class="sub next"><span>When the boat's in</span></div>
+    <div class="dish">
+      <img src="img/oyster-board.jpg" alt="A driftwood plank on crushed ice with a dozen oysters on the half shell, lemon, mignonette and a lantern">
+      <div class="words"><h3>Oysters on the Step</h3><p>Kumamoto oysters from Humboldt Bay on the half shell, on crushed ice on a plank of salt-silvered driftwood, with lemon and a mignonette.</p></div>
+    </div>
+    <div class="dish flip">
+      <img src="img/mussels.jpg" alt="A black pot of mussels on the deck boards, a bowl of shells, a glass of white wine and a torn loaf on a board">
+      <div class="words"><h3>Mussels</h3><p style="text-wrap:balance">From the black pot: white wine, garlic, tomato and butter, bread to mop it. The pot's on the deck boards past the jetty when there's a fire under it; ask.</p></div>
+    </div>
+    <div class="dish">
+      <img src="img/harbour-stew.jpg" alt="A cream stoneware bowl of harbour stew, a crust of bread on the rim, a glass of white wine beside it">
+      <div class="words"><h3>The Harbour Stew</h3><p>Fresh from the boat, white wine, tomato, garlic, fennel, and a pinch of saffron, with rouille on toasted bread.</p><p class="aside"><span>The One Wine</span> The Muscadet that went in the pot, poured beside the stew. Nothing else; the pub pours no wine on other nights.</p></div>
+    </div>
+    <!-- THE ROUILLE: one self-contained entry; delete this div to take it back out -->
+    <div class="dish flip">
+      <img src="img/rouille.jpg" alt="Rouille on grilled bread, a watercolour">
+      <div class="words"><h3>The Rouille</h3><p>Garlic, saffron, a pinch of chilli in the oil, on Dom Boulanger's bread grilled hard. Spread it thick and sink it in the broth.</p></div>
+    </div>
+
+    <div class="tail">
+      <img src="img/bar-tray.jpg" alt="A round tin bar tray with the Bearded Fish emblem, carrying a stout, a pale pint, an amber pint and a tumbler of Irish whiskey">
+      <p>The fish has seen everything and says nothing.</p>
+    </div>
+  </div>
+
+  <footer>The Snug Harbour · <a href="../">back to the front door</a> · every night the tide is in</footer>
+</div>
+</body>
+</html>
